@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Breadcrumb from "@/components/Breadcrumb";
 import { buildMetadata } from "@/lib/metadata";
-import { EMAIL, PHONE, PHONE_DISPLAY, PRACTICE_SINCE } from "@/lib/schema";
+import { EMAIL, PHONE, PHONE_DISPLAY, OFFICE_PHONE, OFFICE_PHONE_DISPLAY, PRACTICE_SINCE } from "@/lib/schema";
 import ContactForm from "@/components/ContactForm";
 import { LINKS, UI, type Lang } from "@/lib/dict";
 
@@ -10,7 +10,7 @@ const COPY = {
     title: "İletişim ve Randevu Talebi",
     description: "Gerçek Hukuk ve Arabuluculuk Bürosu ile iletişim: randevu talep formu, telefon, e-posta ve WhatsApp. Pazartesi–Cuma 09:00–18:00.",
     intro: "Randevu talebiniz için formu doldurabilir, arayabilir veya WhatsApp üzerinden yazabilirsiniz.",
-    info: "İletişim Bilgileri", address: "Adres", addressValue: "Erenköy, Kadıköy, İstanbul / Türkiye", hours: "Çalışma Saatleri",
+    info: "İletişim Bilgileri", address: "Adres", hours: "Çalışma Saatleri",
     wa: "WhatsApp ile Yaz", waSub: "Hızlı yanıt için tercih edin",
     onlinePre: "Büroya gelemiyorsanız", onlineLink: "online danışmanlık", onlinePost: "seçeneğine bakabilirsiniz.",
     bar: "Baro Bilgileri", barText: "İstanbul 1 No'lu Barosu üyesi", since: `Mesleğe başlama: ${PRACTICE_SINCE}`,
@@ -19,7 +19,7 @@ const COPY = {
     title: "Contact and Appointments",
     description: "Contact Gerçek Hukuk ve Arabuluculuk Bürosu in Istanbul: appointment request form, phone, email and WhatsApp. Monday–Friday 09:00–18:00.",
     intro: "To request an appointment, fill in the form, call or write to us on WhatsApp. We work in Turkish and English.",
-    info: "Contact Details", address: "Address", addressValue: "Erenköy, Kadıköy, Istanbul / Turkey", hours: "Office Hours",
+    info: "Contact Details", address: "Address", hours: "Office Hours",
     wa: "Write on WhatsApp", waSub: "Usually the quickest way to reach us",
     onlinePre: "If you cannot visit the office, see", onlineLink: "online consultation", onlinePost: ".",
     bar: "Bar Membership", barText: "Member of the Istanbul Bar Association", since: `Practising since ${PRACTICE_SINCE}`,
@@ -34,8 +34,9 @@ export default function ContactView({ lang }: { lang: Lang }) {
   const t = UI[lang];
   const waUrl = `https://api.whatsapp.com/send?phone=${PHONE.replace("+", "")}&text=${encodeURIComponent(t.whatsappText)}`;
   const BILGILER: { label: string; value: string; href?: string }[] = [
-    { label: c.address, value: c.addressValue },
-    { label: t.phone, value: PHONE_DISPLAY, href: `tel:${PHONE}` },
+    { label: c.address, value: t.location },
+    { label: t.officePhone, value: OFFICE_PHONE_DISPLAY, href: `tel:${OFFICE_PHONE}` },
+    { label: t.mobile, value: PHONE_DISPLAY, href: `tel:${PHONE}` },
     { label: t.email, value: EMAIL, href: `mailto:${EMAIL}` },
     { label: c.hours, value: t.hoursLong },
   ];

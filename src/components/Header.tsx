@@ -18,7 +18,7 @@ export default function Header({ lang, pairs, groups, tools }: { lang: Lang; pai
     { href: L.services, label: t.services, children: SERVICE_LINKS[lang] },
     { href: L.about, label: t.about },
     { href: L.articles, label: t.articles },
-    { href: L.calculators, label: t.calculators },
+    { href: L.calculators, label: t.calculatorsLong },
     { href: L.faq, label: t.faq },
     { href: L.contact, label: t.contact },
   ];
@@ -33,14 +33,14 @@ export default function Header({ lang, pairs, groups, tools }: { lang: Lang; pai
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16 lg:h-20">
           {/* Logo */}
-          <Link href={L.home} className="flex items-center">
+          <Link href={L.home} className="flex items-center self-stretch shrink-0 xl:pr-4">
             <Image
               src="/logo.png"
               alt={SITE_NAME}
               width={160}
               height={48}
               priority
-              className="h-10 w-auto logo-img"
+              className="h-10 xl:h-12 w-auto logo-img"
             />
           </Link>
 
@@ -55,7 +55,10 @@ export default function Header({ lang, pairs, groups, tools }: { lang: Lang; pai
                   href={item.href}
                   className={`px-3 py-2 text-sm font-medium transition-colors relative hover:text-[var(--gold)] ${pathname === item.href ? "text-[var(--text)]" : "text-[var(--text-muted)]"}`}
                 >
-                  {item.label}
+                  {/* Uzun ad yalnız geniş ekranda sığar; dar masaüstünde kısa ad. */}
+                  {item.href === L.calculators ? (
+                    <><span className="xl:hidden">{t.calculators}</span><span className="hidden xl:inline">{t.calculatorsLong}</span></>
+                  ) : item.label}
                   {pathname === item.href && (
                     <span
                       className="absolute bottom-0 left-3 right-3 h-px"
@@ -92,7 +95,7 @@ export default function Header({ lang, pairs, groups, tools }: { lang: Lang; pai
             >
               {t.cta}
             </Link>
-            <span className="pl-4 pr-1 py-2 text-sm font-medium text-[var(--text-muted)]">
+            <span className="whitespace-nowrap pl-4 pr-1 py-2 text-sm font-medium text-[var(--text-muted)]">
               {(["tr", "en"] as const).map((l, i) => (
                 <span key={l}>
                   {i > 0 && <span aria-hidden> / </span>}

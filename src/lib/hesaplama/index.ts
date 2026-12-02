@@ -1,12 +1,9 @@
 import {
   ARABULUCULUK_DILIMLERI,
   ARABULUCULUK_SERI,
-  ARABULUCU_KDV,
-  ARABULUCU_STOPAJ,
   ARABULUCULUK_TURLERI,
   DAMGA_VERGISI,
   KIDEM_TAVANI,
-  YASAL_FAIZ,
 } from "./parametreler.ts";
 
 const GUN = 86400000;
@@ -76,26 +73,10 @@ export function arabuluculukUcreti(tur: ArabuluculukTuru, tarafGrubu: 0 | 1 | 2 
   return { ucret: Math.max(nispi, t.asgari), saatUcreti, nispi, asgari: t.asgari };
 }
 
-// Tarife ücreti KDV hariç brüttür: KDV eklenir, stopaj brüt üzerinden kesilir.
-export function arabuluculukVergi(ucret: number) {
-  const kdv = yuvarla(ucret * ARABULUCU_KDV);
-  const stopaj = yuvarla(ucret * ARABULUCU_STOPAJ);
-  return { kdv, stopaj, toplam: yuvarla(ucret + kdv), net: yuvarla(ucret + kdv - stopaj) };
-}
-
-export function yasalFaiz(anapara: number, baslangic: string, bitis: string) {
-  if (!(anapara > 0) || !(gunFarki(baslangic, bitis) > 0)) return null;
-  const donemler = YASAL_FAIZ.map((d, i) => ({
-    oran: d.oran,
-    bas: d.baslangic,
-    son: YASAL_FAIZ[i + 1]?.baslangic ?? "9999-12-31",
-  }))
-    .map((d) => ({ oran: d.oran, bas: d.bas > baslangic ? d.bas : baslangic, son: d.son < bitis ? d.son : bitis }))
-    .filter((d) => d.son > d.bas)
-    .map((d) => {
-      const gun = gunFarki(d.bas, d.son);
-      return { ...d, gun, faiz: yuvarla((anapara * d.oran * gun) / 36500) };
-    });
-  const faiz = yuvarla(donemler.reduce((t, d) => t + d.faiz, 0));
-  return { donemler, faiz, toplam: yuvarla(anapara + faiz) };
+// Basit faiz; oranı ve gün esasını (360/365) kullanıcı seçer.
+export function faizHesapla(anapara: number, oran: number, baslangic: string, bitis: string, esasGun: 360 | 365) {
+  const gun = gunFarki(baslangic, bitis);
+  if (!(anapara > 0) || !(oran >= 0) || !(gun > 0)) return null;
+  const faiz = yuvarla((anapara * oran * gun) / (esasGun * 100));
+  return { gun, faiz, toplam: yuvarla(anapara + faiz) };
 }

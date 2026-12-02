@@ -3,7 +3,7 @@ import Link from "next/link";
 import { buildMetadata } from "@/lib/metadata";
 import { formatDate, getBlogPosts, getServices } from "@/lib/content";
 import { AXES, LINKS, UI, type Lang } from "@/lib/dict";
-import { SITE_NAME, PHONE, PHONE_DISPLAY, EMAIL } from "@/lib/schema";
+import { SITE_NAME, PHONE, PHONE_DISPLAY, OFFICE_PHONE, OFFICE_PHONE_DISPLAY, EMAIL } from "@/lib/schema";
 
 const COPY = {
   tr: {
@@ -16,7 +16,7 @@ const COPY = {
     cv: "Özgeçmiş",
     bio1: "2008'de Marmara Üniversitesi Hukuk Fakültesi'nden mezun oldu, 2009'dan bu yana avukat. 2014–2020 yılları arasında bir vakıf üniversitesinde kıdemli avukat olarak kurumun dava ve sözleşme süreçlerini, KVKK uyum sürecini ve YÖK nezdindeki işlerini yürüttü.",
     bio2: "Ekim 2020'den bu yana serbest avukat olarak çalışıyor; 2023'ten beri arabulucu.",
-    place: "Erenköy, Kadıköy, İstanbul — Pazartesi–Cuma 09:00–18:00",
+    place: "Caferağa, Kadıköy, İstanbul — Pazartesi–Cuma 09:00–18:00",
     postsLabel: "Hukuki Değerlendirmeler", postsH2: "Son Yazılar",
     ctaH2: "Randevu ve İletişim",
     ctaText: "Randevu talebi için formu doldurabilir, arayabilir veya WhatsApp ile yazabilirsiniz. Pazartesi–Cuma 09:00–18:00.",
@@ -32,7 +32,7 @@ const COPY = {
     cv: "Profile",
     bio1: "Graduated from Marmara University Faculty of Law in 2008 and has practised law since 2009. From 2014 to 2020 he was senior counsel at a foundation university, handling its litigation and contracts, data protection compliance and proceedings before the Council of Higher Education.",
     bio2: "In independent practice since October 2020; mediator since 2023.",
-    place: "Erenköy, Kadıköy, Istanbul — Monday–Friday 09:00–18:00",
+    place: "Caferağa, Kadıköy, Istanbul — Monday–Friday 09:00–18:00",
     postsLabel: "Legal Notes", postsH2: "Latest Articles",
     ctaH2: "Appointments and Contact",
     ctaText: "To request an appointment, fill in the contact form, call or write on WhatsApp. Monday–Friday 09:00–18:00 (Istanbul time).",
@@ -445,7 +445,8 @@ export default function HomeView({ lang }: { lang: Lang }) {
             <div style={{ borderLeft: "1.5px solid var(--border)", paddingLeft: "3rem" }}>
               <div style={{ display: "flex", flexDirection: "column", gap: "1.5rem" }}>
                 {[
-                  { label: t.phone, value: PHONE_DISPLAY, href: `tel:${PHONE}` },
+                  { label: t.officePhone, value: OFFICE_PHONE_DISPLAY, href: `tel:${OFFICE_PHONE}` },
+                  { label: t.mobile, value: PHONE_DISPLAY, href: `tel:${PHONE}` },
                   { label: t.email, value: EMAIL, href: `mailto:${EMAIL}` },
                   { label: c.location, value: t.location, href: null },
                   { label: c.hours, value: t.hours, href: null },

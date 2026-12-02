@@ -6,6 +6,8 @@ export const SITE_NAME = "Gerçek Hukuk ve Arabuluculuk Bürosu";
 export const LAWYER_NAME = "Av. Kazım Onur Gerçek LL.M";
 export const PHONE = "+905356823872";
 export const PHONE_DISPLAY = "+90 535 682 38 72";
+export const OFFICE_PHONE = "+902162256693";
+export const OFFICE_PHONE_DISPLAY = "+90 216 225 66 93";
 export const EMAIL = "gercekavukatlik@gmail.com";
 export const PRACTICE_SINCE = "2009";
 // Google İşletme Profili; yalnız yapısal veride, sayfada görünür link yok (tam konum gösteriyor).
@@ -13,9 +15,10 @@ export const GOOGLE_PROFILE_URL = "https://maps.google.com/?cid=1721082891836143
 // Online danışmanlık: owner randevu aracını ve TBB onaylı POS ödeme linkini seçince doldurulur; boşken buton forma gider.
 export const BOOKING_URL = "";
 export const PAYMENT_URL = "";
-// Owner (2026-11-07): yalnız mahalle düzeyi görünür; sokak/posta kodu/koordinat yok.
+// Owner (2026-12-01): açık adres sitede görünür. Görünen metin dict.ts `location`.
 export const ADDRESS = {
-  streetAddress: "Erenköy",
+  streetAddress: "Caferağa Mah. Moda Cad. No:5",
+  postalCode: "34710",
   addressLocality: "Kadıköy",
   addressRegion: "İstanbul",
   addressCountry: "TR",
@@ -27,7 +30,7 @@ export function localBusinessSchema() {
     "@type": ["LocalBusiness", "LegalService"],
     name: SITE_NAME,
     url: SITE_URL,
-    telephone: PHONE,
+    telephone: [OFFICE_PHONE, PHONE],
     email: EMAIL,
     image: `${SITE_URL}/og-image.png`,
     logo: `${SITE_URL}/logo.png`,

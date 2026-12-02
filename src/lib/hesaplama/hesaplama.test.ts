@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { arabuluculukUcreti, arabuluculukVergi, kidemIhbar, kiraArtis, yasalFaiz } from "./index.ts";
+import { arabuluculukUcreti, faizHesapla, kidemIhbar, kiraArtis } from "./index.ts";
 import { validateContact } from "../contact.ts";
 
 test("kıdem ve ihbar: 6 yıl 9 ay, tavan altı", () => {
@@ -43,17 +43,17 @@ test("arabuluculuk ücreti", () => {
   assert.equal(arabuluculukUcreti("is", 0, false).ucret, 4520);
 });
 
-test("arabuluculuk: seri uyuşmazlık sabit ücret, vergi dökümü", () => {
+test("arabuluculuk: seri uyuşmazlık sabit ücret", () => {
   assert.equal(arabuluculukUcreti("ticari", 0, true, 5000000, true).ucret, 7500);
   assert.equal(arabuluculukUcreti("is", 0, true, 5000000, true).ucret, 6000);
   assert.equal(arabuluculukUcreti("is", 0, false, 0, true).ucret, 4520);
-  assert.deepEqual(arabuluculukVergi(9000), { kdv: 1800, stopaj: 1800, toplam: 10800, net: 9000 });
 });
 
-test("yasal faiz: oran değişimini böler", () => {
-  const r = yasalFaiz(100000, "2026-07-01", "2026-09-01")!;
-  assert.deepEqual(r.donemler.map((d) => [d.oran, d.gun, d.faiz]), [[24, 30, 1972.6], [31, 32, 2717.81]]);
-  assert.equal(r.faiz, 4690.41);
+test("faiz: girilen oran ve gün esası", () => {
+  assert.deepEqual(faizHesapla(100000, 24, "2026-01-01", "2026-03-02", 365), { gun: 60, faiz: 3945.21, toplam: 103945.21 });
+  assert.equal(faizHesapla(100000, 24, "2026-01-01", "2026-03-02", 360)!.faiz, 4000);
+  assert.equal(faizHesapla(100000, 24, "2026-03-02", "2026-01-01", 365), null);
+  assert.equal(faizHesapla(100000, NaN, "2026-01-01", "2026-03-02", 365), null);
 });
 
 test("iletişim formu doğrulaması", () => {

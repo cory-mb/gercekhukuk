@@ -2,21 +2,20 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Breadcrumb from "@/components/Breadcrumb";
 import { buildMetadata } from "@/lib/metadata";
-import { formatDate, getTools } from "@/lib/content";
-import { GUNCELLEME } from "@/lib/hesaplama/parametreler.ts";
+import { getTools } from "@/lib/content";
 import { LINKS, UI, type Lang } from "@/lib/dict";
 
 const COPY = {
   tr: {
     title: "Hukuki Hesaplama Araçları",
-    description: "Kıdem ve ihbar tazminatı, kira artış oranı, arabuluculuk ücreti ve yasal faiz hesaplama araçları. 2026 güncel tavan, tarife ve oranlarla.",
-    intro: `Sık karşılaşılan hesapları kendiniz yapabilmeniz için hazırlandı. Parametreler en son ${formatDate(GUNCELLEME, "tr")} tarihinde güncellendi.`,
+    description: "Kıdem ve ihbar tazminatı, kira artış oranı, arabuluculuk ücreti ve faiz hesaplama araçları.",
+    intro: "Sık karşılaşılan hesapları kendiniz yapabilmeniz için hazırlandı.",
     disclaimer: "Sonuçlar bilgilendirme amaçlıdır ve hukuki görüş yerine geçmez.",
   },
   en: {
     title: "Legal Calculators (Turkey)",
-    description: "Calculators for Turkish severance and notice pay, rent increase cap, mediation fees and statutory interest, using 2026 ceilings, tariffs and rates.",
-    intro: `Calculators for common Turkish-law figures. Parameters last updated on ${formatDate(GUNCELLEME, "en")}.`,
+    description: "Calculators for Turkish severance and notice pay, rent increase, mediation fees and interest.",
+    intro: "Calculators for common Turkish-law figures.",
     disclaimer: "Results are for information only and do not constitute legal advice.",
   },
 };

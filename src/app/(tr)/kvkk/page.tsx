@@ -80,8 +80,7 @@ export default function KvkkPage() {
         <p>haklarına sahipsiniz.</p>
         <p>
           Bu haklarınızla ilgili taleplerinizi, kimliğinizi tespit edici bir belge ile veya başvuru yapmaya yetkili olduğunuzu gösterir
-          noter tasdikli bir vekâletname ile, ıslak imzalı olarak veri sorumlusu Av. Kazım Onur Gerçek adına Erenköy Mah. Sadi Yaver Ataman
-          Sok. No:5/41 Kadıköy/İstanbul adresine gönderebilir veya {EMAIL} adresine konu kısmına &quot;Kişisel Veri Bilgi Talebi&quot;
+          noter tasdikli bir vekâletname ile, ıslak imzalı olarak veri sorumlusu Av. Kazım Onur Gerçek adına Caferağa Mah. Moda Cad. No:5, 34710 Kadıköy/İstanbul adresine gönderebilir veya {EMAIL} adresine konu kısmına &quot;Kişisel Veri Bilgi Talebi&quot;
           yazarak elektronik olarak iletebilirsiniz.
         </p>
         <p>

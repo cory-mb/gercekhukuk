@@ -6,7 +6,7 @@ import { localBusinessSchema } from "@/lib/schema";
 import { getPathPairs, getServices, getTools } from "@/lib/content";
 import { AXES, LINKS, SERVICE_LINKS, UI, type Lang } from "@/lib/dict";
 
-const TOOLS_DESC = { tr: "Kıdem, kira artışı, yasal faiz ve arabuluculuk ücreti için hızlı hesaplamalar.", en: "Quick calculations for severance, rent increase, statutory interest and mediation fees." };
+const TOOLS_DESC = { tr: "Kıdem, kira artışı, faiz ve arabuluculuk ücreti için hızlı hesaplamalar.", en: "Quick calculations for severance, rent increase, interest and mediation fees." };
 
 // İki root layout ((tr) ve (en)) aynı kabuğu kullanır; yalnız <html lang> ve metinler değişir.
 export default function SiteShell({ lang, children }: { lang: Lang; children: React.ReactNode }) {

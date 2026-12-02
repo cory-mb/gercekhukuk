@@ -77,7 +77,7 @@ export default function PrivacyNoticePage() {
         </ol>
         <p>
           You may send requests with a document proving your identity, or through a notarised power of attorney showing authority to apply,
-          with a wet signature to Av. Kazım Onur Gerçek at Erenköy Mah. Sadi Yaver Ataman Sok. No:5/41 Kadıköy/İstanbul, or electronically to
+          with a wet signature to Av. Kazım Onur Gerçek at Caferağa Mah. Moda Cad. No:5, 34710 Kadıköy/İstanbul, or electronically to
           {" "}{EMAIL} with the subject line &quot;Kişisel Veri Bilgi Talebi&quot; (personal data request).
         </p>
         <p>
