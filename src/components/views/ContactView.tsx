@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Breadcrumb from "@/components/Breadcrumb";
 import { buildMetadata } from "@/lib/metadata";
-import { EMAIL, PHONE, PHONE_DISPLAY, OFFICE_PHONE, OFFICE_PHONE_DISPLAY, PRACTICE_SINCE } from "@/lib/schema";
+import { EMAIL, WHATSAPP_NUMBER, OFFICE_PHONE, OFFICE_PHONE_DISPLAY, PRACTICE_SINCE } from "@/lib/schema";
 import ContactForm from "@/components/ContactForm";
 import { LINKS, UI, type Lang } from "@/lib/dict";
 
@@ -32,11 +32,10 @@ export const contactMetadata = (lang: Lang): Metadata =>
 export default function ContactView({ lang }: { lang: Lang }) {
   const c = COPY[lang];
   const t = UI[lang];
-  const waUrl = `https://api.whatsapp.com/send?phone=${PHONE.replace("+", "")}&text=${encodeURIComponent(t.whatsappText)}`;
+  const waUrl = `https://api.whatsapp.com/send?phone=${WHATSAPP_NUMBER}&text=${encodeURIComponent(t.whatsappText)}`;
   const BILGILER: { label: string; value: string; href?: string }[] = [
     { label: c.address, value: t.location },
-    { label: t.officePhone, value: OFFICE_PHONE_DISPLAY, href: `tel:${OFFICE_PHONE}` },
-    { label: t.mobile, value: PHONE_DISPLAY, href: `tel:${PHONE}` },
+    { label: t.phone, value: OFFICE_PHONE_DISPLAY, href: `tel:${OFFICE_PHONE}` },
     { label: t.email, value: EMAIL, href: `mailto:${EMAIL}` },
     { label: c.hours, value: t.hoursLong },
   ];

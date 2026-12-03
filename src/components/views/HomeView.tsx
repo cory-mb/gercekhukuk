@@ -3,7 +3,7 @@ import Link from "next/link";
 import { buildMetadata } from "@/lib/metadata";
 import { formatDate, getBlogPosts, getServices } from "@/lib/content";
 import { AXES, LINKS, UI, type Lang } from "@/lib/dict";
-import { SITE_NAME, PHONE, PHONE_DISPLAY, OFFICE_PHONE, OFFICE_PHONE_DISPLAY, EMAIL } from "@/lib/schema";
+import { SITE_NAME, WHATSAPP_NUMBER, OFFICE_PHONE, OFFICE_PHONE_DISPLAY, EMAIL } from "@/lib/schema";
 
 const COPY = {
   tr: {
@@ -433,7 +433,7 @@ export default function HomeView({ lang }: { lang: Lang }) {
                   {t.cta}
                 </Link>
                 <a
-                  href={`https://api.whatsapp.com/send?phone=${PHONE.replace("+", "")}&text=${encodeURIComponent(t.whatsappText)}`}
+                  href={`https://api.whatsapp.com/send?phone=${WHATSAPP_NUMBER}&text=${encodeURIComponent(t.whatsappText)}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="btn-secondary"
@@ -445,8 +445,7 @@ export default function HomeView({ lang }: { lang: Lang }) {
             <div style={{ borderLeft: "1.5px solid var(--border)", paddingLeft: "3rem" }}>
               <div style={{ display: "flex", flexDirection: "column", gap: "1.5rem" }}>
                 {[
-                  { label: t.officePhone, value: OFFICE_PHONE_DISPLAY, href: `tel:${OFFICE_PHONE}` },
-                  { label: t.mobile, value: PHONE_DISPLAY, href: `tel:${PHONE}` },
+                  { label: t.phone, value: OFFICE_PHONE_DISPLAY, href: `tel:${OFFICE_PHONE}` },
                   { label: t.email, value: EMAIL, href: `mailto:${EMAIL}` },
                   { label: c.location, value: t.location, href: null },
                   { label: c.hours, value: t.hours, href: null },

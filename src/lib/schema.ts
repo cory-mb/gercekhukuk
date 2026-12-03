@@ -4,8 +4,8 @@ export const SITE_URL = "https://www.gercekhukuk.com.tr";
 // Büro adı TR ve EN'de aynı (özel ad). <title>, OG, şema ve alt bilgi buradan beslenir.
 export const SITE_NAME = "Gerçek Hukuk ve Arabuluculuk Bürosu";
 export const LAWYER_NAME = "Av. Kazım Onur Gerçek LL.M";
-export const PHONE = "+905356823872";
-export const PHONE_DISPLAY = "+90 535 682 38 72";
+// Cep yalnız WhatsApp bağlantılarında kullanılır; sayfada ve şemada yazılmaz (owner, 2026-12-03).
+export const WHATSAPP_NUMBER = "905356823872";
 export const OFFICE_PHONE = "+902162256693";
 export const OFFICE_PHONE_DISPLAY = "+90 216 225 66 93";
 export const EMAIL = "gercekavukatlik@gmail.com";
@@ -30,7 +30,7 @@ export function localBusinessSchema() {
     "@type": ["LocalBusiness", "LegalService"],
     name: SITE_NAME,
     url: SITE_URL,
-    telephone: [OFFICE_PHONE, PHONE],
+    telephone: OFFICE_PHONE,
     email: EMAIL,
     image: `${SITE_URL}/og-image.png`,
     logo: `${SITE_URL}/logo.png`,

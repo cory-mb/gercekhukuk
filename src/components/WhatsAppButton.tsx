@@ -1,8 +1,8 @@
-import { PHONE } from "@/lib/schema";
+import { WHATSAPP_NUMBER } from "@/lib/schema";
 import { UI, type Lang } from "@/lib/dict";
 
 export default function WhatsAppButton({ lang }: { lang: Lang }) {
-  const url = `https://api.whatsapp.com/send?phone=${PHONE.replace("+", "")}&text=${encodeURIComponent(UI[lang].whatsappText)}`;
+  const url = `https://api.whatsapp.com/send?phone=${WHATSAPP_NUMBER}&text=${encodeURIComponent(UI[lang].whatsappText)}`;
 
   return (
     <a

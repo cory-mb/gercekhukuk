@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
-import { PHONE, PHONE_DISPLAY, OFFICE_PHONE, OFFICE_PHONE_DISPLAY, EMAIL, SITE_NAME } from "@/lib/schema";
+import { OFFICE_PHONE, OFFICE_PHONE_DISPLAY, EMAIL, SITE_NAME } from "@/lib/schema";
 import { LINKS, UI, type Lang } from "@/lib/dict";
 import type { NavGroup } from "@/components/ServicesNav";
 
@@ -74,11 +74,6 @@ export default function Footer({ lang, groups }: { lang: Lang; groups: NavGroup[
               <li>
                 <a href={`tel:${OFFICE_PHONE}`} style={{ fontSize: "0.875rem", color: "rgba(255,255,255,0.55)", textDecoration: "none" }}>
                   {OFFICE_PHONE_DISPLAY}
-                </a>
-              </li>
-              <li>
-                <a href={`tel:${PHONE}`} style={{ fontSize: "0.875rem", color: "rgba(255,255,255,0.55)", textDecoration: "none" }}>
-                  {PHONE_DISPLAY}
                 </a>
               </li>
               <li>

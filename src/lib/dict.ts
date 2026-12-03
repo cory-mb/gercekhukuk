@@ -61,7 +61,7 @@ export const UI = {
     switchLabel: "English", switchLang: "en", menu: "Menüyü aç/kapat", breadcrumb: "Sayfa yolu",
     tagline: "Av. Kazım Onur Gerçek LL.M — Şirketlere hukuki danışmanlık ve mevzuata uyum, dava ve uyuşmazlık çözümü, iş geliştirme ve kurumsallaşma.",
     hours: "Pzt–Cum 09:00–18:00", hoursLong: "Pazartesi – Cuma: 09:00 – 18:00", location: "Caferağa Mah. Moda Cad. No:5, 34710 Kadıköy/İstanbul", rights: "Tüm hakları saklıdır.", bar: "İstanbul 1 No'lu Barosu üyesi",
-    whatsappAria: "WhatsApp ile iletişime geç", whatsappText: "Merhaba, hukuki danışmanlık almak istiyorum.",
+    whatsappAria: "WhatsApp ile iletişime geç", whatsappText: "Merhaba, gercekhukuk.com.tr internet sitenizden ulaşıyorum. Hukuki danışmanlık almak istiyorum.",
     updated: "Güncelleme", readTime: "Okuma süresi", faqTitle: "Sık Sorulan Sorular", related: "İlgili Hizmetler",
     asideText: "Durumunuzu görüşmek için randevu talep edebilirsiniz.", relatedService: "İlgili hizmet",
     allPosts: "← Tüm Yazılar", readMore: "Devamını Oku", noPosts: "Henüz yazı eklenmemiş.", author: "Yazar hakkında", cv: "Özgeçmiş",
@@ -69,7 +69,7 @@ export const UI = {
     authorBio: "Av. Kazım Onur Gerçek LL.M, 2009'dan bu yana avukat, 2023'ten bu yana arabulucudur. 2014–2020 yılları arasında bir vakıf üniversitesinde kıdemli avukat olarak kurumun dava, sözleşme ve KVKK uyum süreçlerini yürüttü.",
     postCta: "Bu konuda hukuki destek almak ister misiniz?", toolCta: "Sonucu kendi durumunuza göre değerlendirmek ister misiniz?",
     params: "Parametreler", toolDisclaimer: "Bu hesaplamada yer alan bilgiler sadece genel bilgilendirme amaçlıdır ve Gerçek Hukuk ve Arabuluculuk Bürosu tarafından profesyonel herhangi bir tavsiye veya hizmet sunmayı amaçlamamakta ve bilgilerin doğruluğuna dair herhangi bir garanti vermemektedir. Herhangi bir karar ya da aksiyon almadan önce mutlaka yetkin bir profesyonele danışın. Gerçek Hukuk ve Arabuluculuk Bürosu bu hesaplamada yer alan bilgilerin üçüncü kişiler tarafından kullanılması sonucunda ortaya çıkabilecek zarar veya ziyandan sorumlu değildir.",
-    phone: "Telefon", officePhone: "İş telefonu", mobile: "Cep / WhatsApp", email: "E-posta",
+    phone: "Telefon", email: "E-posta",
   },
   en: {
     home: "Home", allServices: "All services", services: "Services", about: "About", articles: "Articles", calculators: "Calculators", calculatorsLong: "Legal Calculators",
@@ -77,7 +77,7 @@ export const UI = {
     switchLabel: "Türkçe", switchLang: "tr", menu: "Toggle menu", breadcrumb: "Breadcrumb",
     tagline: "Av. Kazım Onur Gerçek LL.M — Corporate advisory and regulatory compliance, litigation and dispute resolution, business development and institutionalisation.",
     hours: "Mon–Fri 09:00–18:00", hoursLong: "Monday – Friday: 09:00 – 18:00", location: "Caferağa Mah. Moda Cad. No:5, 34710 Kadıköy/Istanbul", rights: "All rights reserved.", bar: "Member of the Istanbul Bar Association",
-    whatsappAria: "Contact via WhatsApp", whatsappText: "Hello, I would like to ask about legal advice.",
+    whatsappAria: "Contact via WhatsApp", whatsappText: "Hello, I am contacting you from your website gercekhukuk.com.tr. I would like to ask about legal advice.",
     updated: "Updated", readTime: "Reading time", faqTitle: "Frequently Asked Questions", related: "Related Services",
     asideText: "You can request an appointment to discuss your matter.", relatedService: "Related service",
     allPosts: "← All articles", readMore: "Read more", noPosts: "No articles yet.", author: "About the author", cv: "Profile",
@@ -85,7 +85,7 @@ export const UI = {
     authorBio: "Av. Kazım Onur Gerçek LL.M has practised law since 2009 and has been a registered mediator since 2023. From 2014 to 2020 he was senior counsel at a foundation university, handling its litigation, contracts and data protection compliance.",
     postCta: "Would you like legal support on this matter?", toolCta: "Would you like your result reviewed for your situation?",
     params: "Parameters", toolDisclaimer: "The information in this calculation is for general information only. Gerçek Hukuk ve Arabuluculuk Bürosu does not intend by it to provide any professional advice or service and gives no warranty as to the accuracy of the information. Always consult a competent professional before taking any decision or action. Gerçek Hukuk ve Arabuluculuk Bürosu is not liable for any loss or damage that may arise from the use of the information in this calculation by third parties.",
-    phone: "Phone", officePhone: "Office phone", mobile: "Mobile / WhatsApp", email: "Email",
+    phone: "Phone", email: "Email",
   },
 };
 
