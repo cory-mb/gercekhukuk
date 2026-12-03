@@ -134,6 +134,11 @@ h1, h2 {
   overflow-x: auto;
 }
 
+/* Az sütunlu tablo tam genişlik: display:block yatay kaydırma içindir, burada gerekmez. */
+.prose-content table.tam {
+  display: table;
+}
+
 .prose-content th,
 .prose-content td {
   border-bottom: 1px solid var(--border);
