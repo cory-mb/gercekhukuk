@@ -1,15 +1,26 @@
 // Hesaplama araçlarının tek parametre kaynağı. Her değer için yürürlük ve kaynak yazılı.
 // Bakım: kıdem tavanı Ocak/Temmuz, arabuluculuk tarifesi her yıl Aralık sonu.
-export const GUNCELLEME = "2026-10-28";
+export const GUNCELLEME = "2026-12-08";
 
-// Hazine ve Maliye Bakanlığı Mali ve Sosyal Haklar Genelgesi; tarih = iş sözleşmesinin sona erdiği gün.
+// Kaynak: Çalışma ve Sosyal Güvenlik Bakanlığı tavan listesi (1980-2026); tarih = iş sözleşmesinin sona erdiği gün.
 export const KIDEM_TAVANI = [
+  { baslangic: "2022-01-01", bitis: "2022-06-30", tutar: 10848.59 },
+  { baslangic: "2022-07-01", bitis: "2022-12-31", tutar: 15371.4 },
+  { baslangic: "2023-01-01", bitis: "2023-06-30", tutar: 19982.83 },
+  { baslangic: "2023-07-01", bitis: "2023-12-31", tutar: 23489.83 },
+  { baslangic: "2024-01-01", bitis: "2024-06-30", tutar: 35058.58 },
+  { baslangic: "2024-07-01", bitis: "2024-12-31", tutar: 41828.42 },
+  { baslangic: "2025-01-01", bitis: "2025-06-30", tutar: 46655.43 },
+  { baslangic: "2025-07-01", bitis: "2025-12-31", tutar: 53919.68 },
   { baslangic: "2026-01-01", bitis: "2026-06-30", tutar: 64948.77 },
   { baslangic: "2026-07-01", bitis: "2026-12-31", tutar: 73729.87 },
 ];
 
 export const DAMGA_VERGISI = 0.00759;
-export const GELIR_VERGISI_DILIMLERI = [0.15, 0.2, 0.27, 0.35, 0.4];
+// Ücret gelirleri tarifesi, yıla göre: [dilim üst sınırı, oran]. 2026: GVK Genel Tebliği Seri No 332 (RG 31.12.2025).
+export const UCRET_VERGI_TARIFESI: Record<string, [number, number][]> = {
+  "2026": [[190000, 0.15], [400000, 0.2], [1500000, 0.27], [5300000, 0.35], [Infinity, 0.4]],
+};
 
 // 2026 Arabuluculuk Asgari Ücret Tarifesi (RG 26.12.2025). Saat ücretleri toplam: [2 taraf, 3-5, 6-10, 11+].
 export const ARABULUCULUK_TURLERI = {
@@ -21,16 +32,16 @@ export const ARABULUCULUK_TURLERI = {
   aile: { ad: "Aile", saat: [2000, 2200, 2300, 2400], asgari: 9000 },
   diger: { ad: "Diğer", saat: [2000, 2200, 2300, 2400], asgari: 9000 },
 } as const;
-// Anlaşma halinde nispi ücret, tek arabulucu: [dilim genişliği, oran]
-export const ARABULUCULUK_DILIMLERI: [number, number][] = [
-  [600000, 0.06],
-  [960000, 0.05],
-  [1560000, 0.04],
-  [3120000, 0.03],
-  [9360000, 0.02],
-  [12480000, 0.015],
-  [24960000, 0.01],
-  [Infinity, 0.005],
+// Anlaşma halinde nispi ücret (Tarife İkinci Kısım): [dilim genişliği, tek arabulucu, birden fazla arabulucu]
+export const ARABULUCULUK_DILIMLERI: [number, number, number][] = [
+  [600000, 0.06, 0.09],
+  [960000, 0.05, 0.075],
+  [1560000, 0.04, 0.06],
+  [3120000, 0.03, 0.045],
+  [9360000, 0.02, 0.03],
+  [12480000, 0.015, 0.025],
+  [24960000, 0.01, 0.015],
+  [Infinity, 0.005, 0.01],
 ];
 
 // Tarife m.7/4: aynı tarafın bir ay içinde başvurduğu en az 10 uyuşmazlık "seri"dir; anlaşmada dosya başına sabit ücret.

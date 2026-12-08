@@ -5,6 +5,7 @@ import {
   DAMGA_VERGISI,
   KIDEM_TAVANI,
   MAKBUZ,
+  UCRET_VERGI_TARIFESI,
 } from "./parametreler.ts";
 
 const GUN = 86400000;
@@ -17,9 +18,28 @@ function ayEkle(tarih: string, ay: number) {
   return d.toISOString().slice(0, 10);
 }
 
-export function kidemIhbar(giris: string, cikis: string, brutUcret: number, gelirVergisiOrani: number) {
+// "50.000", "50.000,50", "50,000.50" ve "31,13" biçimlerini okur.
+export function sayi(s: string) {
+  const t = s.replace(/\s/g, "");
+  if (/^\d{1,3}(\.\d{3})+(,\d+)?$/.test(t)) return Number(t.replace(/\./g, "").replace(",", "."));
+  if (/^\d{1,3}(,\d{3})+\.\d+$|^\d{1,3}(,\d{3}){2,}$/.test(t)) return Number(t.replace(/,/g, ""));
+  return Number(t.replace(",", "."));
+}
+
+function tarifeVergisi(matrah: number, tarife: [number, number][]) {
+  let alt = 0;
+  let vergi = 0;
+  for (const [ust, oran] of tarife) {
+    vergi += Math.max(Math.min(matrah, ust) - alt, 0) * oran;
+    alt = ust;
+  }
+  return vergi;
+}
+
+// brutUcret giydirilmiş aylık brüt; kumulatifMatrah çıkıştan önce yıl içinde oluşan gelir vergisi matrahı.
+export function kidemIhbar(giris: string, cikis: string, brutUcret: number, kumulatifMatrah = 0) {
   const gun = gunFarki(giris, cikis);
-  if (!(gun > 0) || !(brutUcret > 0)) return null;
+  if (!(gun > 0) || !(brutUcret > 0) || !(kumulatifMatrah >= 0)) return null;
 
   const tavan = KIDEM_TAVANI.find((t) => cikis >= t.baslangic && cikis <= t.bitis)?.tutar ?? null;
   const kidemHakki = gun >= 365;
@@ -29,7 +49,9 @@ export function kidemIhbar(giris: string, cikis: string, brutUcret: number, geli
   // İş K. m.17: 6 ay, 1,5 yıl, 3 yıl eşikleri
   const hafta = cikis < ayEkle(giris, 6) ? 2 : cikis < ayEkle(giris, 18) ? 4 : cikis < ayEkle(giris, 36) ? 6 : 8;
   const ihbarBrut = yuvarla((brutUcret / 30) * hafta * 7);
-  const ihbarGelirVergisi = yuvarla(ihbarBrut * gelirVergisiOrani);
+  const tarife = UCRET_VERGI_TARIFESI[cikis.slice(0, 4)];
+  // Tarifesi tanımlı olmayan yılda vergi ve net hesaplanmaz (null).
+  const ihbarGelirVergisi = tarife ? yuvarla(tarifeVergisi(kumulatifMatrah + ihbarBrut, tarife) - tarifeVergisi(kumulatifMatrah, tarife)) : null;
   const ihbarDamga = yuvarla(ihbarBrut * DAMGA_VERGISI);
 
   return {
@@ -44,7 +66,7 @@ export function kidemIhbar(giris: string, cikis: string, brutUcret: number, geli
     ihbarBrut,
     ihbarGelirVergisi,
     ihbarDamga,
-    ihbarNet: yuvarla(ihbarBrut - ihbarGelirVergisi - ihbarDamga),
+    ihbarNet: ihbarGelirVergisi === null ? null : yuvarla(ihbarBrut - ihbarGelirVergisi - ihbarDamga),
   };
 }
 
@@ -56,17 +78,19 @@ export function kiraArtis(mevcutKira: number, oran: number) {
 
 export type ArabuluculukTuru = keyof typeof ARABULUCULUK_TURLERI;
 
-export function arabuluculukUcreti(tur: ArabuluculukTuru, tarafGrubu: 0 | 1 | 2 | 3, anlasma: boolean, tutar = 0, seri = false) {
+export function arabuluculukUcreti(tur: ArabuluculukTuru, tarafGrubu: 0 | 1 | 2 | 3, anlasma: boolean, tutar = 0, seri = false, arabulucu = 1) {
   const t = ARABULUCULUK_TURLERI[tur];
   const saatUcreti = t.saat[tarafGrubu];
-  if (!anlasma) return { ucret: saatUcreti * 2, saatUcreti, nispi: 0, asgari: t.asgari };
+  // Tarife m.3/2: anlaşmamada (birinci kısım) her arabulucuya ayrı ayrı ödenir.
+  if (!anlasma) return { ucret: saatUcreti * 2 * arabulucu, saatUcreti, nispi: 0, asgari: t.asgari };
   if (seri) return { ucret: tur === "ticari" ? ARABULUCULUK_SERI.ticari : ARABULUCULUK_SERI.diger, saatUcreti, nispi: 0, asgari: t.asgari };
 
   let kalan = Math.max(tutar, 0);
   let nispi = 0;
-  for (const [genislik, oran] of ARABULUCULUK_DILIMLERI) {
+  for (const [genislik, tek, cok] of ARABULUCULUK_DILIMLERI) {
     const dilim = Math.min(kalan, genislik);
-    nispi += dilim * oran;
+    // Tarife m.3/3: birden fazla arabulucuda yüksek oran uygulanır, ücret eşit bölünür.
+    nispi += dilim * (arabulucu > 1 ? cok : tek);
     kalan -= dilim;
     if (kalan <= 0) break;
   }

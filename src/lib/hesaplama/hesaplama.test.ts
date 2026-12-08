@@ -1,10 +1,10 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { arabuluculukUcreti, faizHesapla, kidemIhbar, kiraArtis, savcilikMakbuzu } from "./index.ts";
+import { arabuluculukUcreti, faizHesapla, kidemIhbar, kiraArtis, savcilikMakbuzu, sayi } from "./index.ts";
 import { validateContact } from "../contact.ts";
 
 test("kıdem ve ihbar: 6 yıl 9 ay, tavan altı", () => {
-  const r = kidemIhbar("2020-01-01", "2026-10-01", 50000, 0.15)!;
+  const r = kidemIhbar("2020-01-01", "2026-10-01", 50000)!;
   assert.equal(r.gun, 2465);
   assert.equal(r.kidemBrut, 337671.23);
   assert.equal(r.kidemDamga, 2562.92);
@@ -14,22 +14,39 @@ test("kıdem ve ihbar: 6 yıl 9 ay, tavan altı", () => {
 });
 
 test("kıdem: tavan uygulanır, ihbar 4 hafta", () => {
-  const r = kidemIhbar("2025-03-15", "2026-03-15", 100000, 0.15)!;
+  const r = kidemIhbar("2025-03-15", "2026-03-15", 100000)!;
   assert.equal(r.tavanUygulandi, true);
   assert.equal(r.kidemBrut, 64948.77);
   assert.equal(r.hafta, 4);
 });
 
 test("kıdem: 1 yıldan az çalışma, ihbar 2 hafta", () => {
-  const r = kidemIhbar("2026-01-01", "2026-05-01", 40000, 0.15)!;
+  const r = kidemIhbar("2026-01-01", "2026-05-01", 40000)!;
   assert.equal(r.kidemHakki, false);
   assert.equal(r.kidemBrut, 0);
   assert.equal(r.hafta, 2);
 });
 
 test("kıdem: geçersiz girdi", () => {
-  assert.equal(kidemIhbar("2026-05-01", "2026-01-01", 40000, 0.15), null);
-  assert.equal(kidemIhbar("2026-01-01", "2026-05-01", 0, 0.15), null);
+  assert.equal(kidemIhbar("2026-05-01", "2026-01-01", 40000), null);
+  assert.equal(kidemIhbar("2026-01-01", "2026-05-01", 0), null);
+});
+
+test("ihbar gelir vergisi: kümülatif matrahla dilim atlar, tarifesiz yılda null", () => {
+  assert.equal(kidemIhbar("2020-01-01", "2026-10-01", 50000, 150000)!.ihbarGelirVergisi, 16666.67);
+  const eski = kidemIhbar("2020-01-01", "2025-10-01", 50000)!;
+  assert.equal(eski.tavan, 53919.68);
+  assert.equal(eski.ihbarGelirVergisi, null);
+  assert.equal(eski.ihbarNet, null);
+});
+
+test("sayı girişi: binlik ayraçlar", () => {
+  assert.deepEqual(["50.000", "50.000,50", "50,000.50", "31,13", "31.13", "100000", "1,000,000"].map(sayi), [50000, 50000.5, 50000.5, 31.13, 31.13, 100000, 1000000]);
+});
+
+test("arabuluculuk: birden fazla arabulucu", () => {
+  assert.equal(arabuluculukUcreti("ticari", 0, true, 1000000, false, 2).ucret, 84000);
+  assert.equal(arabuluculukUcreti("is", 0, false, 0, false, 2).ucret, 9040);
 });
 
 test("kira artışı", () => {

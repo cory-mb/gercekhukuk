@@ -1,30 +1,30 @@
 "use client";
 
 import { useState } from "react";
-import { arabuluculukUcreti, faizHesapla, kidemIhbar, kiraArtis, savcilikMakbuzu, type ArabuluculukTuru } from "@/lib/hesaplama/index.ts";
-import { ARABULUCULUK_TURLERI, GELIR_VERGISI_DILIMLERI, MAKBUZ } from "@/lib/hesaplama/parametreler.ts";
+import { arabuluculukUcreti, faizHesapla, kidemIhbar, kiraArtis, savcilikMakbuzu, sayi as num, type ArabuluculukTuru } from "@/lib/hesaplama/index.ts";
+import { ARABULUCULUK_TURLERI, MAKBUZ } from "@/lib/hesaplama/parametreler.ts";
 
 type Lang = "tr" | "en";
 
 const T = {
   tr: {
-    giris: "İşe giriş tarihi", cikis: "İşten çıkış tarihi", ucret: "Aylık brüt ücret (düzenli yan ödemeler dahil)", gv: "İhbar tazminatı için gelir vergisi dilimi",
+    giris: "İşe giriş tarihi", cikis: "İşten çıkış tarihi", ucret: "Aylık brüt ücret", yan: "Aylık brüt yan ödemeler (yemek, yol vb.)", ikramiye: "Yıllık brüt ikramiye ve prim toplamı", matrah: "Yıl içi kümülatif vergi matrahı (bordrodan)", esas: "Hesaba esas aylık brüt ücret", toplamNet: "Toplam net", vergiYok: "Gelir vergisi yalnız 2026 yılı çıkışları için hesaplanır; bu tarihte ihbar net tutarı gösterilmez.",
     kidem: "Kıdem tazminatı", ihbar: "İhbar tazminatı", brut: "Brüt", damga: "Damga vergisi", gelir: "Gelir vergisi", net: "Net",
     sure: "Çalışma süresi", gun: "gün", hafta: "hafta", tavanNot: "Ücret kıdem tavanını aştığı için tavan esas alındı:", tavanYok: "Bu çıkış tarihi için tavan tanımlı değil; kıdem tazminatı hesaplanmadı.",
     kidemYok: "Bir yıldan az çalışmada kıdem tazminatı hakkı doğmaz.",
     kira: "Mevcut aylık kira", oran: "Artış oranı (%)", artis: "Artış tutarı", yeni: "Yeni kira",
     tur: "Uyuşmazlık türü", taraf: "Taraf sayısı", sonuc: "Sonuç", anlasma: "Anlaşma sağlandı", anlasmama: "Anlaşma sağlanamadı", tutar: "Anlaşılan tutar",
-    ucretSonuc: "Arabuluculuk ücreti", nispi: "Nispi hesap", asgari: "Asgari ücret", saat: "Saat ücreti", seri: "Seri uyuşmazlık (aynı taraflı, bir ayda en az 10 başvuru)",
+    ucretSonuc: "Arabuluculuk ücreti", nispi: "Nispi hesap", asgari: "Asgari ücret", saat: "Saat ücreti", arabulucu: "Arabulucu sayısı", kisiBasi: "Arabulucu başına", seri: "Seri uyuşmazlık (aynı taraflı, bir ayda en az 10 başvuru)",
     anapara: "Ana para", faizOrani: "Faiz oranı (% yıllık)", bas: "Başlangıç tarihi", bit: "Bitiş tarihi", esasGun: "Faize esas gün", gunSayisi: "Gün", faiz: "Faiz tutarı", toplam: "Toplam",
   },
   en: {
-    giris: "Start date", cikis: "Termination date", ucret: "Monthly gross pay (incl. regular benefits)", gv: "Income tax bracket for notice pay",
+    giris: "Start date", cikis: "Termination date", ucret: "Monthly gross pay", yan: "Monthly gross benefits (meals, transport etc.)", ikramiye: "Total yearly gross bonuses", matrah: "Cumulative tax base this year (from payslip)", esas: "Monthly gross pay used", toplamNet: "Total net", vergiYok: "Income tax is calculated only for terminations in 2026; no net notice pay is shown for this date.",
     kidem: "Severance pay", ihbar: "Notice pay", brut: "Gross", damga: "Stamp duty", gelir: "Income tax", net: "Net",
     sure: "Length of service", gun: "days", hafta: "weeks", tavanNot: "Pay exceeds the severance ceiling, so the ceiling was used:", tavanYok: "No ceiling is defined for this termination date; severance pay was not calculated.",
     kidemYok: "Severance pay requires at least one year of service.",
     kira: "Current monthly rent", oran: "Increase rate (%)", artis: "Increase", yeni: "New rent",
     tur: "Dispute type", taraf: "Number of parties", sonuc: "Outcome", anlasma: "Settlement reached", anlasmama: "No settlement", tutar: "Settlement amount",
-    ucretSonuc: "Mediation fee", nispi: "Proportional fee", asgari: "Minimum fee", saat: "Hourly fee", seri: "Serial disputes (same party, at least 10 filings in a month)",
+    ucretSonuc: "Mediation fee", nispi: "Proportional fee", asgari: "Minimum fee", saat: "Hourly fee", arabulucu: "Number of mediators", kisiBasi: "Per mediator", seri: "Serial disputes (same party, at least 10 filings in a month)",
     anapara: "Principal", faizOrani: "Interest rate (% per year)", bas: "Start date", bit: "End date", esasGun: "Day-count basis", gunSayisi: "Days", faiz: "Interest", toplam: "Total",
   },
 };
@@ -61,7 +61,6 @@ function Rows({ rows }: { rows: [string, string, boolean?][] }) {
   );
 }
 
-const num = (s: string) => Number(s.replace(",", "."));
 const money = (lang: Lang) => (n: number) =>
   new Intl.NumberFormat(lang === "tr" ? "tr-TR" : "en-GB", { style: "currency", currency: "TRY" }).format(n);
 
@@ -71,8 +70,11 @@ function Kidem({ lang }: { lang: Lang }) {
   const [giris, setGiris] = useState("");
   const [cikis, setCikis] = useState(bugun);
   const [ucret, setUcret] = useState("");
-  const [gv, setGv] = useState(GELIR_VERGISI_DILIMLERI[0]);
-  const r = giris && cikis && ucret ? kidemIhbar(giris, cikis, num(ucret), gv) : null;
+  const [yan, setYan] = useState("");
+  const [ikramiye, setIkramiye] = useState("");
+  const [matrah, setMatrah] = useState("");
+  const esas = num(ucret) + num(yan) + num(ikramiye) / 12;
+  const r = giris && cikis && ucret ? kidemIhbar(giris, cikis, esas, num(matrah)) : null;
 
   return (
     <div style={box}>
@@ -80,29 +82,30 @@ function Kidem({ lang }: { lang: Lang }) {
         <Field label={t.giris}><input type="date" value={giris} onChange={(e) => setGiris(e.target.value)} style={inputStyle} /></Field>
         <Field label={t.cikis}><input type="date" value={cikis} onChange={(e) => setCikis(e.target.value)} style={inputStyle} /></Field>
         <Field label={t.ucret}><input inputMode="decimal" value={ucret} onChange={(e) => setUcret(e.target.value)} style={inputStyle} placeholder="50000" /></Field>
-        <Field label={t.gv}>
-          <select value={gv} onChange={(e) => setGv(Number(e.target.value))} style={inputStyle}>
-            {GELIR_VERGISI_DILIMLERI.map((d) => <option key={d} value={d}>%{d * 100}</option>)}
-          </select>
-        </Field>
+        <Field label={t.yan}><input inputMode="decimal" value={yan} onChange={(e) => setYan(e.target.value)} style={inputStyle} placeholder="0" /></Field>
+        <Field label={t.ikramiye}><input inputMode="decimal" value={ikramiye} onChange={(e) => setIkramiye(e.target.value)} style={inputStyle} placeholder="0" /></Field>
+        <Field label={t.matrah}><input inputMode="decimal" value={matrah} onChange={(e) => setMatrah(e.target.value)} style={inputStyle} placeholder="0" /></Field>
       </div>
       {r && (
         <>
           <Rows
             rows={[
               [t.sure, `${r.gun} ${t.gun}`],
+              [t.esas, m(esas)],
               [`${t.kidem} — ${t.brut}`, m(r.kidemBrut)],
               [`${t.kidem} — ${t.damga}`, m(r.kidemDamga)],
               [`${t.kidem} — ${t.net}`, m(r.kidemNet), true],
               [`${t.ihbar} (${r.hafta} ${t.hafta}) — ${t.brut}`, m(r.ihbarBrut)],
-              [`${t.ihbar} — ${t.gelir}`, m(r.ihbarGelirVergisi)],
+              [`${t.ihbar} — ${t.gelir}`, r.ihbarGelirVergisi === null ? "—" : m(r.ihbarGelirVergisi)],
               [`${t.ihbar} — ${t.damga}`, m(r.ihbarDamga)],
-              [`${t.ihbar} — ${t.net}`, m(r.ihbarNet), true],
+              [`${t.ihbar} — ${t.net}`, r.ihbarNet === null ? "—" : m(r.ihbarNet), true],
+              ...(r.ihbarNet === null ? [] : [[t.toplamNet, m(r.kidemNet + r.ihbarNet), true] as [string, string, boolean]]),
             ]}
           />
           <div style={{ marginTop: "1rem", fontSize: "0.8125rem", color: "var(--text-muted)" }}>
             {!r.kidemHakki && <p>{t.kidemYok}</p>}
             {r.kidemHakki && r.tavan === null && <p>{t.tavanYok}</p>}
+            {r.ihbarGelirVergisi === null && <p>{t.vergiYok}</p>}
             {r.tavanUygulandi && r.tavan !== null && <p>{t.tavanNot} {m(r.tavan)}</p>}
           </div>
         </>
@@ -137,7 +140,10 @@ function Arabuluculuk({ lang }: { lang: Lang }) {
   const [anlasma, setAnlasma] = useState(true);
   const [tutar, setTutar] = useState("");
   const [seri, setSeri] = useState(false);
-  const r = arabuluculukUcreti(tur, taraf, anlasma, num(tutar || "0"), seri);
+  const [arabulucu, setArabulucu] = useState(1);
+  const sabit = anlasma && seri;
+  const n = sabit ? 1 : arabulucu;
+  const r = arabuluculukUcreti(tur, taraf, anlasma, num(tutar || "0"), seri, n);
 
   return (
     <div style={box}>
@@ -160,6 +166,13 @@ function Arabuluculuk({ lang }: { lang: Lang }) {
             <option value="0">{t.anlasmama}</option>
           </select>
         </Field>
+        {!sabit && (
+          <Field label={t.arabulucu}>
+            <select value={arabulucu} onChange={(e) => setArabulucu(Number(e.target.value))} style={inputStyle}>
+              {[1, 2, 3].map((k) => <option key={k} value={k}>{k}</option>)}
+            </select>
+          </Field>
+        )}
         {anlasma && !seri && (
           <Field label={t.tutar}><input inputMode="decimal" value={tutar} onChange={(e) => setTutar(e.target.value)} style={inputStyle} placeholder="100000" /></Field>
         )}
@@ -171,13 +184,16 @@ function Arabuluculuk({ lang }: { lang: Lang }) {
         </label>
       )}
       <Rows
-        rows={
+        rows={[
+          ...((
           anlasma && seri
             ? [[t.ucretSonuc, m(r.ucret), true]]
             : anlasma
               ? [[t.nispi, m(r.nispi)], [t.asgari, m(r.asgari)], [t.ucretSonuc, m(r.ucret), true]]
               : [[t.saat, m(r.saatUcreti)], [t.ucretSonuc, m(r.ucret), true]]
-        }
+          ) as [string, string, boolean?][]),
+          ...(n > 1 ? [[t.kisiBasi, m(r.ucret / n)] as [string, string]] : []),
+        ]}
       />
     </div>
   );
