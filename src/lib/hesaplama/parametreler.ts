@@ -35,3 +35,6 @@ export const ARABULUCULUK_DILIMLERI: [number, number][] = [
 
 // Tarife m.7/4: aynı tarafın bir ay içinde başvurduğu en az 10 uyuşmazlık "seri"dir; anlaşmada dosya başına sabit ücret.
 export const ARABULUCULUK_SERI = { esik: 10, ticari: 7500, diger: 6000 };
+
+// Savcılığa (Adalet Bakanlığı bütçesinden ödeme) kesilen makbuz oranları. Tarife ücreti burada KDV DAHİL toplamdır.
+export const MAKBUZ = { saat: 2, kdv: 0.2, stopaj: 0.2, damga: 0.00948 };

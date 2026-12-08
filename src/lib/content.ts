@@ -54,6 +54,7 @@ export interface Tool {
   service?: string;
   order: number;
   faqs: { q: string; a: string; g?: string }[];
+  intro?: string;
   content: string;
 }
 
@@ -132,6 +133,7 @@ export function getTools(lang: Lang = "tr"): Tool[] {
       service: data.service,
       order: data.order ?? 99,
       faqs: data.faqs ?? [],
+      intro: data.intro,
       content,
     }))
     .sort((a, b) => a.order - b.order);

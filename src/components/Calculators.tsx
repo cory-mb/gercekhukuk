@@ -1,8 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { arabuluculukUcreti, faizHesapla, kidemIhbar, kiraArtis, type ArabuluculukTuru } from "@/lib/hesaplama/index.ts";
-import { ARABULUCULUK_TURLERI, GELIR_VERGISI_DILIMLERI } from "@/lib/hesaplama/parametreler.ts";
+import { arabuluculukUcreti, faizHesapla, kidemIhbar, kiraArtis, savcilikMakbuzu, type ArabuluculukTuru } from "@/lib/hesaplama/index.ts";
+import { ARABULUCULUK_TURLERI, GELIR_VERGISI_DILIMLERI, MAKBUZ } from "@/lib/hesaplama/parametreler.ts";
 
 type Lang = "tr" | "en";
 
@@ -212,7 +212,62 @@ function Faiz({ lang }: { lang: Lang }) {
   );
 }
 
+const MAKBUZ_T = {
+  tr: {
+    sutun: ["Taraf sayısı", "Saatlik toplam ücret", "Toplam (2 saat)", "Brüt", "Gelir vergisi (stopaj)", "Net", "KDV (%20)", "Ödenen", "Damga vergisi", "Hesaba yatan"],
+    anlasmama: "Tüketici (anlaşmama halinde)", tuketiciAnlasma: "Tüketici (anlaşma halinde tüketici adına ödenecek tutar)",
+    not: "Tüketici uyuşmazlığı anlaşmayla sonuçlanırsa, tüketicinin ödemesi gereken iki saatlik ücret Adalet Bakanlığı bütçesinden karşılanır.",
+  },
+  en: {
+    sutun: ["Parties", "Total hourly fee", "Total (2 hours)", "Gross", "Income tax withholding", "Net", "VAT (20%)", "Paid", "Stamp duty", "Credited to account"],
+    anlasmama: "Consumer (no settlement)", tuketiciAnlasma: "Consumer (on settlement, amount paid on the consumer's behalf)",
+    not: "Where a consumer dispute ends in settlement, the two hours' fee payable by the consumer is met from the Ministry of Justice budget.",
+  },
+};
+
+function Makbuz({ lang }: { lang: Lang }) {
+  const t = MAKBUZ_T[lang];
+  const m = money(lang);
+  const ad = (k: ArabuluculukTuru) => (lang === "tr" ? ARABULUCULUK_TURLERI[k].ad : TURLER_EN[k]);
+  // pay: tüketici adına ödemede toplamın yalnız tüketici payı (yarısı).
+  const tablolar: { baslik: string; tur: ArabuluculukTuru; pay: number }[] = [
+    { baslik: ad("is"), tur: "is", pay: 1 },
+    { baslik: ad("ticari"), tur: "ticari", pay: 1 },
+    { baslik: t.anlasmama, tur: "tuketici", pay: 1 },
+    { baslik: t.tuketiciAnlasma, tur: "tuketici", pay: 0.5 },
+    { baslik: ad("kira"), tur: "kira", pay: 1 },
+    { baslik: ad("ortaklik"), tur: "ortaklik", pay: 1 },
+    { baslik: ad("diger"), tur: "diger", pay: 1 },
+  ];
+
+  return (
+    <div className="prose-content">
+      {tablolar.map(({ baslik, tur, pay }) => (
+        <section key={baslik}>
+          <h2>{baslik}</h2>
+          <table>
+            <thead><tr>{t.sutun.map((s) => <th key={s}>{s}</th>)}</tr></thead>
+            <tbody>
+              {ARABULUCULUK_TURLERI[tur].saat.map((ucret, i) => {
+                const r = savcilikMakbuzu(ucret * MAKBUZ.saat * pay);
+                return (
+                  <tr key={i}>
+                    <td>{["2", "3–5", "6–10", "11+"][i]}</td>
+                    {[ucret, r.toplam, r.brut, r.stopaj, r.net, r.kdv, r.odenen, r.damga, r.yatan].map((v, n) => <td key={n} style={{ whiteSpace: "nowrap" }}>{m(v)}</td>)}
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </section>
+      ))}
+      <p>{t.not}</p>
+    </div>
+  );
+}
+
 const TOOLS = {
+  "arabuluculuk-makbuz-ornekleri": Makbuz,
   "kidem-ve-ihbar-tazminati": Kidem,
   "kira-artis-orani": Kira,
   "arabuluculuk-ucreti": Arabuluculuk,

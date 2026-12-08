@@ -4,6 +4,7 @@ import {
   ARABULUCULUK_TURLERI,
   DAMGA_VERGISI,
   KIDEM_TAVANI,
+  MAKBUZ,
 } from "./parametreler.ts";
 
 const GUN = 86400000;
@@ -79,4 +80,14 @@ export function faizHesapla(anapara: number, oran: number, baslangic: string, bi
   if (!(anapara > 0) || !(oran >= 0) || !(gun > 0)) return null;
   const faiz = yuvarla((anapara * oran * gun) / (esasGun * 100));
   return { gun, faiz, toplam: yuvarla(anapara + faiz) };
+}
+
+export function savcilikMakbuzu(toplam: number) {
+  const brut = yuvarla(toplam / (1 + MAKBUZ.kdv));
+  const stopaj = yuvarla(brut * MAKBUZ.stopaj);
+  const net = yuvarla(brut - stopaj);
+  const kdv = yuvarla(brut * MAKBUZ.kdv);
+  const odenen = yuvarla(net + kdv);
+  const damga = yuvarla(brut * MAKBUZ.damga);
+  return { toplam, brut, stopaj, net, kdv, odenen, damga, yatan: yuvarla(odenen - damga) };
 }

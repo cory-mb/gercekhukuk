@@ -17,7 +17,7 @@ export function toolMetadata(lang: Lang, slug: string): Metadata {
 }
 
 // Yalnız bu araçlar tarife/tavan parametresi kullanır; diğerlerinde oranı kullanıcı girer.
-const PARAMETRELI = ["kidem-ve-ihbar-tazminati", "arabuluculuk-ucreti"];
+const PARAMETRELI = ["kidem-ve-ihbar-tazminati", "arabuluculuk-ucreti", "arabuluculuk-makbuz-ornekleri"];
 
 export default function ToolView({ lang, slug }: { lang: Lang; slug: string }) {
   const t = getTools(lang).find((x) => x.slug === slug);
@@ -47,7 +47,12 @@ export default function ToolView({ lang, slug }: { lang: Lang; slug: string }) {
         </div>
       </div>
 
-      <div className="max-w-3xl mx-auto px-6 lg:px-12 py-14">
+      <div className={`${t.tool === "arabuluculuk-makbuz-ornekleri" ? "max-w-6xl" : "max-w-3xl"} mx-auto px-6 lg:px-12 py-14`}>
+        {t.intro && (
+          <div className="prose-content" style={{ marginBottom: "2rem" }}>
+            <MDXRemote source={t.intro} />
+          </div>
+        )}
         <Calculator tool={t.tool as ToolKey} lang={lang} />
         <p style={{ marginTop: "0.75rem", fontSize: "0.75rem", color: "var(--text-muted)" }}>
           {u.toolDisclaimer}

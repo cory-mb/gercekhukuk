@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { arabuluculukUcreti, faizHesapla, kidemIhbar, kiraArtis } from "./index.ts";
+import { arabuluculukUcreti, faizHesapla, kidemIhbar, kiraArtis, savcilikMakbuzu } from "./index.ts";
 import { validateContact } from "../contact.ts";
 
 test("kıdem ve ihbar: 6 yıl 9 ay, tavan altı", () => {
@@ -54,6 +54,11 @@ test("faiz: girilen oran ve gün esası", () => {
   assert.equal(faizHesapla(100000, 24, "2026-01-01", "2026-03-02", 360)!.faiz, 4000);
   assert.equal(faizHesapla(100000, 24, "2026-03-02", "2026-01-01", 365), null);
   assert.equal(faizHesapla(100000, NaN, "2026-01-01", "2026-03-02", 365), null);
+});
+
+test("savcılık makbuzu: 2026 tablosundaki iş (2 taraf) ve kira satırları", () => {
+  assert.deepEqual(savcilikMakbuzu(4520), { toplam: 4520, brut: 3766.67, stopaj: 753.33, net: 3013.34, kdv: 753.33, odenen: 3766.67, damga: 35.71, yatan: 3730.96 });
+  assert.equal(savcilikMakbuzu(4680).yatan, 3863.03);
 });
 
 test("iletişim formu doğrulaması", () => {
