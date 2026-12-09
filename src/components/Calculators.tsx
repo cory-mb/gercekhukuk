@@ -231,12 +231,14 @@ function Faiz({ lang }: { lang: Lang }) {
 const MAKBUZ_T = {
   tr: {
     sutun: ["Taraf sayısı", "Saatlik toplam ücret", "Toplam (2 saat)", "Brüt", "Gelir vergisi (stopaj)", "Net", "KDV (%20)", "Ödenen", "Damga vergisi", "Hesaba yatan"],
-    anlasmama: "Tüketici (anlaşmama halinde)", tuketiciAnlasma: "Tüketici (anlaşma halinde tüketici adına ödenecek tutar)",
+    basliklar: { is: "İş hukuku uyuşmazlıklarında", ticari: "Ticari uyuşmazlıklarda", tuketici: "Tüketici uyuşmazlıklarında (anlaşmama halinde)", kira: "Kira, komşu hakkı ve kat mülkiyeti uyuşmazlıklarında", ortaklik: "Ortaklığın giderilmesi uyuşmazlıklarında", diger: "Diğer uyuşmazlıklarda" },
+    tuketiciAnlasma: "Tüketici uyuşmazlıklarında (anlaşma halinde tüketici adına ödenecek tutar)",
     not: "Tüketici uyuşmazlığı anlaşmayla sonuçlanırsa, tüketicinin ödemesi gereken iki saatlik ücret Adalet Bakanlığı bütçesinden karşılanır.",
   },
   en: {
     sutun: ["Parties", "Total hourly fee", "Total (2 hours)", "Gross", "Income tax withholding", "Net", "VAT (20%)", "Paid", "Stamp duty", "Credited to account"],
-    anlasmama: "Consumer (no settlement)", tuketiciAnlasma: "Consumer (on settlement, amount paid on the consumer's behalf)",
+    basliklar: { is: "In employment disputes", ticari: "In commercial disputes", tuketici: "In consumer disputes (no settlement)", kira: "In lease, neighbour law and condominium disputes", ortaklik: "In disputes on partition of co-ownership", diger: "In other disputes" },
+    tuketiciAnlasma: "In consumer disputes (on settlement, amount paid on the consumer's behalf)",
     not: "Where a consumer dispute ends in settlement, the two hours' fee payable by the consumer is met from the Ministry of Justice budget.",
   },
 };
@@ -244,16 +246,15 @@ const MAKBUZ_T = {
 function Makbuz({ lang }: { lang: Lang }) {
   const t = MAKBUZ_T[lang];
   const m = money(lang);
-  const ad = (k: ArabuluculukTuru) => (lang === "tr" ? ARABULUCULUK_TURLERI[k].ad : TURLER_EN[k]);
   // pay: tüketici adına ödemede toplamın yalnız tüketici payı (yarısı).
   const tablolar: { baslik: string; tur: ArabuluculukTuru; pay: number }[] = [
-    { baslik: ad("is"), tur: "is", pay: 1 },
-    { baslik: ad("ticari"), tur: "ticari", pay: 1 },
-    { baslik: t.anlasmama, tur: "tuketici", pay: 1 },
+    { baslik: t.basliklar.is, tur: "is", pay: 1 },
+    { baslik: t.basliklar.ticari, tur: "ticari", pay: 1 },
+    { baslik: t.basliklar.tuketici, tur: "tuketici", pay: 1 },
     { baslik: t.tuketiciAnlasma, tur: "tuketici", pay: 0.5 },
-    { baslik: ad("kira"), tur: "kira", pay: 1 },
-    { baslik: ad("ortaklik"), tur: "ortaklik", pay: 1 },
-    { baslik: ad("diger"), tur: "diger", pay: 1 },
+    { baslik: t.basliklar.kira, tur: "kira", pay: 1 },
+    { baslik: t.basliklar.ortaklik, tur: "ortaklik", pay: 1 },
+    { baslik: t.basliklar.diger, tur: "diger", pay: 1 },
   ];
 
   return (
@@ -275,9 +276,9 @@ function Makbuz({ lang }: { lang: Lang }) {
               })}
             </tbody>
           </table>
+          {pay === 0.5 && <p>{t.not}</p>}
         </section>
       ))}
-      <p>{t.not}</p>
     </div>
   );
 }

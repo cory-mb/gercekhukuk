@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Breadcrumb from "@/components/Breadcrumb";
 import { buildMetadata } from "@/lib/metadata";
-import { EMAIL, WHATSAPP_NUMBER, OFFICE_PHONE, OFFICE_PHONE_DISPLAY, PRACTICE_SINCE } from "@/lib/schema";
+import { EMAIL, WHATSAPP_NUMBER, OFFICE_PHONE, OFFICE_PHONE_DISPLAY } from "@/lib/schema";
 import ContactForm from "@/components/ContactForm";
 import { LINKS, UI, type Lang } from "@/lib/dict";
 
@@ -13,7 +13,7 @@ const COPY = {
     info: "İletişim Bilgileri", address: "Adres", hours: "Çalışma Saatleri",
     wa: "WhatsApp ile Yaz", waSub: "Hızlı yanıt için tercih edin",
     onlinePre: "Büroya gelemiyorsanız", onlineLink: "online danışmanlık", onlinePost: "seçeneğine bakabilirsiniz.",
-    bar: "Baro Bilgileri", barText: "İstanbul 1 No'lu Barosu üyesi", since: `Mesleğe başlama: ${PRACTICE_SINCE}`,
+    bar: "Baro Bilgileri", barText: "İstanbul 1 No'lu Barosu üyesi",
   },
   en: {
     title: "Contact and Appointments",
@@ -22,7 +22,7 @@ const COPY = {
     info: "Contact Details", address: "Address", hours: "Office Hours",
     wa: "Write on WhatsApp", waSub: "Usually the quickest way to reach us",
     onlinePre: "If you cannot visit the office, see", onlineLink: "online consultation", onlinePost: ".",
-    bar: "Bar Membership", barText: "Member of the Istanbul Bar Association", since: `Practising since ${PRACTICE_SINCE}`,
+    bar: "Bar Membership", barText: "Member of the Istanbul Bar Association",
   },
 };
 
@@ -108,8 +108,7 @@ export default function ContactView({ lang }: { lang: Lang }) {
               <div style={{ marginTop: "1.25rem", padding: "1.25rem", border: "1px solid var(--border)", fontSize: "0.875rem", color: "var(--text-muted)" }}>
                 <strong style={{ color: "var(--text)", display: "block", marginBottom: "0.375rem" }}>{c.bar}</strong>
                 Av. Kazım Onur Gerçek LL.M<br />
-                {c.barText}<br />
-                {c.since}
+                {c.barText}
               </div>
             </div>
           </aside>

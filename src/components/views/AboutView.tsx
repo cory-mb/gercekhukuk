@@ -4,7 +4,7 @@ import Link from "next/link";
 import Breadcrumb from "@/components/Breadcrumb";
 import { buildMetadata } from "@/lib/metadata";
 import { LINKS, SERVICE_LINKS, UI, type Lang } from "@/lib/dict";
-import { PRACTICE_SINCE, personSchema } from "@/lib/schema";
+import { personSchema } from "@/lib/schema";
 
 const COPY = {
   tr: {
@@ -18,11 +18,11 @@ const COPY = {
       { kurum: "Yeditepe Üniversitesi", bolum: "Özel Hukuk Yüksek Lisansı — LL.M (2020)" },
     ],
     bar: "Baro", barText: "İstanbul 1 No'lu Barosu üyesi",
-    since: `Mesleğe başlama: ${PRACTICE_SINCE}`, mediator: "Arabulucu: 2023'ten bu yana",
+    mediator: "Arabulucu: 2023'ten bu yana",
     langTitle: "Yabancı Dil", langText: "İngilizce",
     p1: "Av. Kazım Onur Gerçek, 2008 yılında Marmara Üniversitesi Hukuk Fakültesi'nden mezun oldu. Gazi Üniversitesi'nde Adli Bilişim yüksek lisansını (2015) ve Yeditepe Üniversitesi'nde Özel Hukuk yüksek lisansını (2020) tamamladı.",
     h2: "2009–2014",
-    p2: "2009–2014 yılları arasında Ankara'da avukat olarak ticaret, iş, borçlar, fikri mülkiyet, idare, sağlık, icra ve iflas hukuku alanlarında çalıştı.",
+    p2: "2009–2014 yılları arasında Ankara'da kurumsal ve bireysel müvekkillere dava ve danışmanlık desteği veren butik bir hukuk bürosunda çalıştı.",
     h3: "2014–2020",
     p3: "2014–2020 yılları arasında bir vakıf üniversitesinde kıdemli avukat olarak kurumun ve bağlı şirketlerinin dava ve sözleşme süreçlerini, KVKK uyum sürecini ve YÖK nezdindeki süreçlerini yürüttü.",
     h4: "Serbest Avukatlık ve Arabuluculuk (2020 – Günümüz)",
@@ -40,11 +40,11 @@ const COPY = {
       { kurum: "Yeditepe University", bolum: "LL.M in Private Law (2020)" },
     ],
     bar: "Bar", barText: "Member of the Istanbul Bar Association",
-    since: `Practising since ${PRACTICE_SINCE}`, mediator: "Mediator since 2023",
+    mediator: "Mediator since 2023",
     langTitle: "Languages", langText: "Turkish, English",
     p1: "Av. Kazım Onur Gerçek graduated from Marmara University Faculty of Law in 2008. He completed a master's degree in Forensic Informatics at Gazi University (2015) and an LL.M in Private Law at Yeditepe University (2020).",
     h2: "2009–2014",
-    p2: "From 2009 to 2014 he practised law in Ankara in commercial, employment, obligations, intellectual property, administrative, health, and enforcement and insolvency law.",
+    p2: "From 2009 to 2014 he worked in Ankara at a boutique law firm providing litigation and advisory support to corporate and individual clients.",
     h3: "2014–2020",
     p3: "From 2014 to 2020 he was senior counsel at a foundation university, handling the litigation and contract matters of the university and its affiliated companies, its data protection (KVKK) compliance process and its proceedings before the Council of Higher Education (YÖK).",
     h4: "Independent Practice and Mediation (2020 – present)",
@@ -113,7 +113,6 @@ export default function AboutView({ lang }: { lang: Lang }) {
                 </p>
                 <ul style={{ display: "flex", flexDirection: "column", gap: "0.375rem", fontSize: "0.9375rem", color: "var(--text)" }}>
                   <li>{c.barText}</li>
-                  <li>{c.since}</li>
                   <li>{c.mediator}</li>
                 </ul>
               </div>

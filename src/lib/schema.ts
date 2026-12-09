@@ -9,7 +9,6 @@ export const WHATSAPP_NUMBER = "905356823872";
 export const OFFICE_PHONE = "+902162256693";
 export const OFFICE_PHONE_DISPLAY = "+90 216 225 66 93";
 export const EMAIL = "gercekavukatlik@gmail.com";
-export const PRACTICE_SINCE = "2009";
 // Google İşletme Profili; yalnız yapısal veride, sayfada görünür link yok (tam konum gösteriyor).
 export const GOOGLE_PROFILE_URL = "https://maps.google.com/?cid=17210828918361439690";
 // Online danışmanlık: owner randevu aracını ve TBB onaylı POS ödeme linkini seçince doldurulur; boşken buton forma gider.
