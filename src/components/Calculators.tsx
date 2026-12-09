@@ -8,7 +8,7 @@ type Lang = "tr" | "en";
 
 const T = {
   tr: {
-    giris: "İşe giriş tarihi", cikis: "İşten çıkış tarihi", ucret: "Aylık brüt ücret", yan: "Aylık brüt yan ödemeler (yemek, yol vb.)", ikramiye: "Yıllık brüt ikramiye ve prim toplamı", matrah: "Yıl içi kümülatif vergi matrahı (bordrodan)", esas: "Hesaba esas aylık brüt ücret", toplamNet: "Toplam net", vergiYok: "Gelir vergisi yalnız 2026 yılı çıkışları için hesaplanır; bu tarihte ihbar net tutarı gösterilmez.",
+    giris: "İşe giriş tarihi", cikis: "İşten çıkış tarihi", ucret: "Aylık brüt ücret", toplamNet: "Toplam net", vergiYok: "Gelir vergisi yalnız 2026 yılı çıkışları için hesaplanır; bu tarihte ihbar net tutarı gösterilmez.",
     kidem: "Kıdem tazminatı", ihbar: "İhbar tazminatı", brut: "Brüt", damga: "Damga vergisi", gelir: "Gelir vergisi", net: "Net",
     sure: "Çalışma süresi", gun: "gün", hafta: "hafta", tavanNot: "Ücret kıdem tavanını aştığı için tavan esas alındı:", tavanYok: "Bu çıkış tarihi için tavan tanımlı değil; kıdem tazminatı hesaplanmadı.",
     kidemYok: "Bir yıldan az çalışmada kıdem tazminatı hakkı doğmaz.",
@@ -18,7 +18,7 @@ const T = {
     anapara: "Ana para", faizOrani: "Faiz oranı (% yıllık)", bas: "Başlangıç tarihi", bit: "Bitiş tarihi", esasGun: "Faize esas gün", gunSayisi: "Gün", faiz: "Faiz tutarı", toplam: "Toplam",
   },
   en: {
-    giris: "Start date", cikis: "Termination date", ucret: "Monthly gross pay", yan: "Monthly gross benefits (meals, transport etc.)", ikramiye: "Total yearly gross bonuses", matrah: "Cumulative tax base this year (from payslip)", esas: "Monthly gross pay used", toplamNet: "Total net", vergiYok: "Income tax is calculated only for terminations in 2026; no net notice pay is shown for this date.",
+    giris: "Start date", cikis: "Termination date", ucret: "Monthly gross pay", toplamNet: "Total net", vergiYok: "Income tax is calculated only for terminations in 2026; no net notice pay is shown for this date.",
     kidem: "Severance pay", ihbar: "Notice pay", brut: "Gross", damga: "Stamp duty", gelir: "Income tax", net: "Net",
     sure: "Length of service", gun: "days", hafta: "weeks", tavanNot: "Pay exceeds the severance ceiling, so the ceiling was used:", tavanYok: "No ceiling is defined for this termination date; severance pay was not calculated.",
     kidemYok: "Severance pay requires at least one year of service.",
@@ -70,11 +70,7 @@ function Kidem({ lang }: { lang: Lang }) {
   const [giris, setGiris] = useState("");
   const [cikis, setCikis] = useState(bugun);
   const [ucret, setUcret] = useState("");
-  const [yan, setYan] = useState("");
-  const [ikramiye, setIkramiye] = useState("");
-  const [matrah, setMatrah] = useState("");
-  const esas = num(ucret) + num(yan) + num(ikramiye) / 12;
-  const r = giris && cikis && ucret ? kidemIhbar(giris, cikis, esas, num(matrah)) : null;
+  const r = giris && cikis && ucret ? kidemIhbar(giris, cikis, num(ucret)) : null;
 
   return (
     <div style={box}>
@@ -82,16 +78,12 @@ function Kidem({ lang }: { lang: Lang }) {
         <Field label={t.giris}><input type="date" value={giris} onChange={(e) => setGiris(e.target.value)} style={inputStyle} /></Field>
         <Field label={t.cikis}><input type="date" value={cikis} onChange={(e) => setCikis(e.target.value)} style={inputStyle} /></Field>
         <Field label={t.ucret}><input inputMode="decimal" value={ucret} onChange={(e) => setUcret(e.target.value)} style={inputStyle} placeholder="50000" /></Field>
-        <Field label={t.yan}><input inputMode="decimal" value={yan} onChange={(e) => setYan(e.target.value)} style={inputStyle} placeholder="0" /></Field>
-        <Field label={t.ikramiye}><input inputMode="decimal" value={ikramiye} onChange={(e) => setIkramiye(e.target.value)} style={inputStyle} placeholder="0" /></Field>
-        <Field label={t.matrah}><input inputMode="decimal" value={matrah} onChange={(e) => setMatrah(e.target.value)} style={inputStyle} placeholder="0" /></Field>
       </div>
       {r && (
         <>
           <Rows
             rows={[
               [t.sure, `${r.gun} ${t.gun}`],
-              [t.esas, m(esas)],
               [`${t.kidem} — ${t.brut}`, m(r.kidemBrut)],
               [`${t.kidem} — ${t.damga}`, m(r.kidemDamga)],
               [`${t.kidem} — ${t.net}`, m(r.kidemNet), true],
