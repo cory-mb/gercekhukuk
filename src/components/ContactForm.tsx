@@ -17,6 +17,7 @@ const T = {
     noticeLink: "Aydınlatma Metni",
     check: "Kişisel Verilerin İşlenmesi Hakkında Aydınlatma Metni'ni okudum.",
     send: "Mesaj Gönder", sending: "Gönderiliyor...",
+    belge: "Belge ekle (isteğe bağlı)", belgeHint: "PDF, Word veya JPG; en fazla 5 MB. Dosya sitede saklanmaz, yalnızca e-postayla iletilir.",
   },
   en: {
     sentTitle: "Message Sent",
@@ -29,6 +30,7 @@ const T = {
     noticeLink: "Privacy Notice",
     check: "I have read the Privacy Notice.",
     send: "Send Message", sending: "Sending...",
+    belge: "Attach a document (optional)", belgeHint: "PDF, Word or JPG; up to 5 MB. The file is not stored on the site; it is only sent by email.",
   },
 };
 
@@ -102,6 +104,12 @@ export default function ContactForm({ lang = "tr" }: { lang?: Lang }) {
       <div>
         <label htmlFor="mesaj" className={labelClass} style={labelStyle}>{t.mesaj} *</label>
         <textarea id="mesaj" name="mesaj" required maxLength={5000} rows={5} className={inputClass} style={inputStyle} placeholder={t.mesajPh} />
+      </div>
+
+      <div>
+        <label htmlFor="belge" className={labelClass} style={labelStyle}>{t.belge}</label>
+        <input id="belge" name="belge" type="file" accept=".pdf,.doc,.docx,.jpg,.jpeg" className={inputClass} style={inputStyle} />
+        <p className="text-xs mt-1.5" style={{ color: "var(--text-muted)" }}>{t.belgeHint}</p>
       </div>
 
       {/* Kademeli aydınlatma: kısa bilgi burada, tam metin ayrı sayfada */}

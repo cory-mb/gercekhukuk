@@ -1,7 +1,7 @@
 "use server";
 
 import { EMAIL } from "@/lib/schema";
-import { validateContact } from "@/lib/contact";
+import { validateContact, validateAttachment } from "@/lib/contact";
 
 export type ContactState = { ok: boolean; error?: string } | null;
 
@@ -10,12 +10,16 @@ const ERRORS = {
     required: "Lütfen zorunlu alanları doldurun ve aydınlatma metnini okuduğunuzu işaretleyin.",
     length: "Alanlardan biri izin verilen uzunluğu aşıyor.",
     email: "Lütfen geçerli bir e-posta adresi girin.",
+    attachmentType: "Ek yalnızca PDF, Word (doc, docx) veya JPG olabilir.",
+    attachmentSize: "Ek dosya en fazla 5 MB olabilir.",
     send: `Mesajınız şu anda iletilemedi. Lütfen ${EMAIL} adresine e-posta gönderin veya telefonla ulaşın.`,
   },
   en: {
     required: "Please fill in the required fields and confirm that you have read the privacy notice.",
     length: "One of the fields is longer than allowed.",
     email: "Please enter a valid email address.",
+    attachmentType: "The attachment must be a PDF, Word (doc, docx) or JPG file.",
+    attachmentSize: "The attachment may be at most 5 MB.",
     send: `Your message could not be sent. Please email ${EMAIL} or call us.`,
   },
 };
@@ -28,6 +32,16 @@ export async function sendContact(_prev: ContactState, form: FormData): Promise<
   const v = validateContact(form);
   if ("error" in v) return { ok: false, error: E[v.error] };
   const f = v.fields;
+
+  // İsteğe bağlı tek belge eki; sitede saklanmaz, yalnızca e-postaya eklenir.
+  let attachment: { filename: string; content: string } | undefined;
+  const file = form.get("belge");
+  if (file instanceof File && file.size > 0) {
+    const bytes = new Uint8Array(await file.arrayBuffer());
+    const a = validateAttachment(file.name, bytes);
+    if (!a.ok) return { ok: false, error: E[a.error] };
+    attachment = { filename: a.filename, content: Buffer.from(bytes).toString("base64") };
+  }
 
   const key = process.env.RESEND_API_KEY;
   if (!key) {
@@ -45,6 +59,7 @@ export async function sendContact(_prev: ContactState, form: FormData): Promise<
       bcc: [process.env.CONTACT_BCC ?? "mcangal@gmail.com"],
       reply_to: f.email,
       subject: `[Web${form.get("lang") === "en" ? " EN" : ""}] ${f.konu} — ${f.ad} ${f.soyad}`,
+      ...(attachment ? { attachments: [attachment] } : {}),
       text: `Ad Soyad: ${f.ad} ${f.soyad}\nE-posta: ${f.email}\nTelefon: ${f.telefon || "-"}\nKonu: ${f.konu}\n\n${f.mesaj}`,
     }),
   });
