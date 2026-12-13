@@ -16,8 +16,8 @@ export function validateContact(form: FormData): { fields: ContactFields } | { e
   return { fields };
 }
 
-// Belge eki: yalnız PDF, Word (doc/docx) ve JPG; en çok 5 MB. Uzantı + dosya imzası (ilk baytlar) birlikte kontrol edilir.
-export const ATTACHMENT_MAX_BYTES = 5 * 1024 * 1024;
+// Belge eki: yalnız PDF, Word (doc/docx) ve JPG; en çok 4 MB (Vercel istek sınırı ~4,5 MB). Uzantı + dosya imzası (ilk baytlar) birlikte kontrol edilir.
+export const ATTACHMENT_MAX_BYTES = 4 * 1024 * 1024;
 const SIGNATURES: Record<string, number[][]> = {
   pdf: [[0x25, 0x50, 0x44, 0x46]],
   doc: [[0xd0, 0xcf, 0x11, 0xe0]],

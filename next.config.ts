@@ -18,8 +18,8 @@ const POST_TAIL = "-karşı-açılacak-";
 
 const nextConfig: NextConfig = {
   // İki root layout ((tr), (en)) olduğu için eşleşmeyen URL'ler app/global-not-found.tsx ile karşılanır.
-  // Belge eki en çok 5 MB; multipart sarmalayıcı payı için istek sınırı 6 MB.
-  experimental: { globalNotFound: true, serverActions: { bodySizeLimit: "6mb" } },
+  // Belge eki en çok 4 MB (Vercel fonksiyon isteği ~4,5 MB ile sınırlı); multipart payı için istek sınırı 5 MB.
+  experimental: { globalNotFound: true, serverActions: { bodySizeLimit: "5mb" } },
   async redirects() {
     return [
       // Wix ana sayfaları

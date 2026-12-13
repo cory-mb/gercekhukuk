@@ -3,6 +3,7 @@
 import { useActionState, useEffect } from "react";
 import { track } from "@/lib/track";
 import { sendContact, type ContactState } from "@/lib/contact-action";
+import { ATTACHMENT_MAX_BYTES } from "@/lib/contact";
 import { LINKS, SERVICE_LINKS, type Lang } from "@/lib/dict";
 
 const T = {
@@ -17,7 +18,7 @@ const T = {
     noticeLink: "Aydınlatma Metni",
     check: "Kişisel Verilerin İşlenmesi Hakkında Aydınlatma Metni'ni okudum.",
     send: "Mesaj Gönder", sending: "Gönderiliyor...",
-    belge: "Belge ekle (isteğe bağlı)", belgeHint: "PDF, Word veya JPG; en fazla 5 MB. Dosya sitede saklanmaz, yalnızca e-postayla iletilir.",
+    belge: "Belge ekle (isteğe bağlı)", belgeHint: "PDF, Word veya JPG; en fazla 4 MB. Dosya sitede saklanmaz, yalnızca e-postayla iletilir.", belgeBuyuk: "Dosya en fazla 4 MB olabilir.",
   },
   en: {
     sentTitle: "Message Sent",
@@ -30,7 +31,7 @@ const T = {
     noticeLink: "Privacy Notice",
     check: "I have read the Privacy Notice.",
     send: "Send Message", sending: "Sending...",
-    belge: "Attach a document (optional)", belgeHint: "PDF, Word or JPG; up to 5 MB. The file is not stored on the site; it is only sent by email.",
+    belge: "Attach a document (optional)", belgeHint: "PDF, Word or JPG; up to 4 MB. The file is not stored on the site; it is only sent by email.", belgeBuyuk: "The file may be at most 4 MB.",
   },
 };
 
@@ -108,7 +109,13 @@ export default function ContactForm({ lang = "tr" }: { lang?: Lang }) {
 
       <div>
         <label htmlFor="belge" className={labelClass} style={labelStyle}>{t.belge}</label>
-        <input id="belge" name="belge" type="file" accept=".pdf,.doc,.docx,.jpg,.jpeg" className={inputClass} style={inputStyle} />
+        <input id="belge" name="belge" type="file" accept=".pdf,.doc,.docx,.jpg,.jpeg" className={inputClass} style={inputStyle}
+          onChange={(e) => {
+            // Büyük dosya sunucuya hiç gitmesin: Vercel ~4,5 MB üstü isteği formun hata mesajı olmadan reddeder.
+            const f = e.currentTarget.files?.[0];
+            e.currentTarget.setCustomValidity(f && f.size > ATTACHMENT_MAX_BYTES ? t.belgeBuyuk : "");
+            e.currentTarget.reportValidity();
+          }} />
         <p className="text-xs mt-1.5" style={{ color: "var(--text-muted)" }}>{t.belgeHint}</p>
       </div>
 

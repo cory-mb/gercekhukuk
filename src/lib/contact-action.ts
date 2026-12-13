@@ -11,7 +11,7 @@ const ERRORS = {
     length: "Alanlardan biri izin verilen uzunluğu aşıyor.",
     email: "Lütfen geçerli bir e-posta adresi girin.",
     attachmentType: "Ek yalnızca PDF, Word (doc, docx) veya JPG olabilir.",
-    attachmentSize: "Ek dosya en fazla 5 MB olabilir.",
+    attachmentSize: "Ek dosya en fazla 4 MB olabilir.",
     send: `Mesajınız şu anda iletilemedi. Lütfen ${EMAIL} adresine e-posta gönderin veya telefonla ulaşın.`,
   },
   en: {
@@ -19,7 +19,7 @@ const ERRORS = {
     length: "One of the fields is longer than allowed.",
     email: "Please enter a valid email address.",
     attachmentType: "The attachment must be a PDF, Word (doc, docx) or JPG file.",
-    attachmentSize: "The attachment may be at most 5 MB.",
+    attachmentSize: "The attachment may be at most 4 MB.",
     send: `Your message could not be sent. Please email ${EMAIL} or call us.`,
   },
 };

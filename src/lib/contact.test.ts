@@ -17,7 +17,7 @@ test("uzantı ile içerik uyuşmazsa veya tür desteklenmiyorsa reddedilir", () 
   assert.deepEqual(validateAttachment("a", pdf), { ok: false, error: "attachmentType" });
 });
 
-test("5 MB üstü reddedilir, dosya adı temizlenir", () => {
+test("4 MB üstü reddedilir, dosya adı temizlenir", () => {
   const big = new Uint8Array(ATTACHMENT_MAX_BYTES + 1);
   big.set(pdf);
   assert.deepEqual(validateAttachment("a.pdf", big), { ok: false, error: "attachmentSize" });
