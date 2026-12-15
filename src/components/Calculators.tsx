@@ -8,7 +8,7 @@ type Lang = "tr" | "en";
 
 const T = {
   tr: {
-    giris: "İşe giriş tarihi", cikis: "İşten çıkış tarihi", ucret: "Aylık brüt ücret", toplamNet: "Toplam net", vergiYok: "Gelir vergisi yalnız 2026 yılı çıkışları için hesaplanır; bu tarihte ihbar net tutarı gösterilmez.",
+    giris: "İşe giriş tarihi", hesapla: "Hesapla", cikis: "İşten çıkış tarihi", ucret: "Aylık brüt ücret", toplamNet: "Toplam net", vergiYok: "Gelir vergisi yalnız 2026 yılı çıkışları için hesaplanır; bu tarihte ihbar net tutarı gösterilmez.",
     kidem: "Kıdem tazminatı", ihbar: "İhbar tazminatı", brut: "Brüt", damga: "Damga vergisi", gelir: "Gelir vergisi", net: "Net",
     sure: "Çalışma süresi", gun: "gün", hafta: "hafta", tavanNot: "Ücret kıdem tavanını aştığı için tavan esas alındı:", tavanYok: "Bu çıkış tarihi için tavan tanımlı değil; kıdem tazminatı hesaplanmadı.",
     kidemYok: "Bir yıldan az çalışmada kıdem tazminatı hakkı doğmaz.",
@@ -18,7 +18,7 @@ const T = {
     anapara: "Ana para", faizOrani: "Faiz oranı (% yıllık)", bas: "Başlangıç tarihi", bit: "Bitiş tarihi", esasGun: "Faize esas gün", gunSayisi: "Gün", faiz: "Faiz tutarı", toplam: "Toplam",
   },
   en: {
-    giris: "Start date", cikis: "Termination date", ucret: "Monthly gross pay", toplamNet: "Total net", vergiYok: "Income tax is calculated only for terminations in 2026; no net notice pay is shown for this date.",
+    giris: "Start date", hesapla: "Calculate", cikis: "Termination date", ucret: "Monthly gross pay", toplamNet: "Total net", vergiYok: "Income tax is calculated only for terminations in 2026; no net notice pay is shown for this date.",
     kidem: "Severance pay", ihbar: "Notice pay", brut: "Gross", damga: "Stamp duty", gelir: "Income tax", net: "Net",
     sure: "Length of service", gun: "days", hafta: "weeks", tavanNot: "Pay exceeds the severance ceiling, so the ceiling was used:", tavanYok: "No ceiling is defined for this termination date; severance pay was not calculated.",
     kidemYok: "Severance pay requires at least one year of service.",
@@ -70,15 +70,27 @@ function Kidem({ lang }: { lang: Lang }) {
   const [giris, setGiris] = useState("");
   const [cikis, setCikis] = useState(bugun);
   const [ucret, setUcret] = useState("");
-  const r = giris && cikis && ucret ? kidemIhbar(giris, cikis, num(ucret)) : null;
+  // Sonuç yalnız Hesapla'ya basınca çıkar; bir alan değişince eski sonuç kalkar, yanlış rakam ekranda kalmasın.
+  const [r, setR] = useState<ReturnType<typeof kidemIhbar> | null>(null);
+  const degis = (set: (v: string) => void) => (e: React.ChangeEvent<HTMLInputElement>) => {
+    set(e.target.value);
+    setR(null);
+  };
 
   return (
-    <div style={box}>
+    <form
+      style={box}
+      onSubmit={(e) => {
+        e.preventDefault();
+        setR(kidemIhbar(giris, cikis, num(ucret)));
+      }}
+    >
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <Field label={t.giris}><input type="date" value={giris} onChange={(e) => setGiris(e.target.value)} style={inputStyle} /></Field>
-        <Field label={t.cikis}><input type="date" value={cikis} onChange={(e) => setCikis(e.target.value)} style={inputStyle} /></Field>
-        <Field label={t.ucret}><input inputMode="decimal" value={ucret} onChange={(e) => setUcret(e.target.value)} style={inputStyle} placeholder="50000" /></Field>
+        <Field label={t.giris}><input type="date" required value={giris} onChange={degis(setGiris)} style={inputStyle} /></Field>
+        <Field label={t.cikis}><input type="date" required value={cikis} onChange={degis(setCikis)} style={inputStyle} /></Field>
+        <Field label={t.ucret}><input inputMode="decimal" required value={ucret} onChange={degis(setUcret)} style={inputStyle} placeholder="50000" /></Field>
       </div>
+      <button type="submit" className="btn-primary" style={{ marginTop: "1.25rem" }}>{t.hesapla}</button>
       {r && (
         <>
           <Rows
@@ -102,7 +114,7 @@ function Kidem({ lang }: { lang: Lang }) {
           </div>
         </>
       )}
-    </div>
+    </form>
   );
 }
 

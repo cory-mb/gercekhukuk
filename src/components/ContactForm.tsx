@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState, useEffect } from "react";
+import { useActionState, useEffect, useRef, useState } from "react";
 import { track } from "@/lib/track";
 import { sendContact, type ContactState } from "@/lib/contact-action";
 import { ATTACHMENT_MAX_BYTES } from "@/lib/contact";
@@ -18,7 +18,7 @@ const T = {
     noticeLink: "Aydınlatma Metni",
     check: "Kişisel Verilerin İşlenmesi Hakkında Aydınlatma Metni'ni okudum.",
     send: "Mesaj Gönder", sending: "Gönderiliyor...",
-    belge: "Belge ekle (isteğe bağlı)", belgeHint: "PDF, Word veya JPG; en fazla 4 MB. Dosya sitede saklanmaz, yalnızca e-postayla iletilir.", belgeBuyuk: "Dosya en fazla 4 MB olabilir.",
+    belge: "Belge ekle", belgeDegistir: "Belgeyi değiştir", belgeKaldir: "Belgeyi kaldır", belgeHint: "İsteğe bağlı. PDF, Word veya JPG; en fazla 4 MB. Dosya sitede saklanmaz, yalnızca e-postayla iletilir.", belgeBuyuk: "Dosya en fazla 4 MB olabilir.",
   },
   en: {
     sentTitle: "Message Sent",
@@ -31,13 +31,24 @@ const T = {
     noticeLink: "Privacy Notice",
     check: "I have read the Privacy Notice.",
     send: "Send Message", sending: "Sending...",
-    belge: "Attach a document (optional)", belgeHint: "PDF, Word or JPG; up to 4 MB. The file is not stored on the site; it is only sent by email.", belgeBuyuk: "The file may be at most 4 MB.",
+    belge: "Attach a document", belgeDegistir: "Change document", belgeKaldir: "Remove document", belgeHint: "Optional. PDF, Word or JPG; up to 4 MB. The file is not stored on the site; it is only sent by email.", belgeBuyuk: "The file may be at most 4 MB.",
   },
 };
 
 export default function ContactForm({ lang = "tr" }: { lang?: Lang }) {
   const [state, formAction, pending] = useActionState<ContactState, FormData>(sendContact, null);
   const t = T[lang];
+  const fileRef = useRef<HTMLInputElement>(null);
+  const [dosya, setDosya] = useState("");
+  const [buyuk, setBuyuk] = useState(false);
+  const temizle = () => {
+    if (fileRef.current) {
+      fileRef.current.value = "";
+      fileRef.current.setCustomValidity("");
+    }
+    setDosya("");
+    setBuyuk(false);
+  };
 
   useEffect(() => {
     if (state?.ok) track("contact_form_sent");
@@ -62,8 +73,9 @@ export default function ContactForm({ lang = "tr" }: { lang?: Lang }) {
   const labelClass = "block text-xs font-semibold mb-1.5";
   const labelStyle = { color: "var(--text-muted)" };
 
+  // React gönderimden sonra formu sıfırlar; ataş düğmesinin gösterdiği dosya adı da sıfırlansın.
   return (
-    <form action={formAction} className="space-y-4">
+    <form action={formAction} onReset={() => { setDosya(""); setBuyuk(false); }} className="space-y-4">
       <input type="hidden" name="lang" value={lang} />
       {/* Honeypot: insanlar görmez, botlar doldurur */}
       <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" style={{ position: "absolute", left: "-9999px" }} />
@@ -107,16 +119,36 @@ export default function ContactForm({ lang = "tr" }: { lang?: Lang }) {
         <textarea id="mesaj" name="mesaj" required maxLength={5000} rows={5} className={inputClass} style={inputStyle} placeholder={t.mesajPh} />
       </div>
 
+      {/* E-postadaki gibi ataş düğmesi: asıl dosya alanı gizli, düğme onu açar; seçilen dosya adıyla ve kaldırma düğmesiyle görünür. */}
       <div>
-        <label htmlFor="belge" className={labelClass} style={labelStyle}>{t.belge}</label>
-        <input id="belge" name="belge" type="file" accept=".pdf,.doc,.docx,.jpg,.jpeg" className={inputClass} style={inputStyle}
+        <input ref={fileRef} id="belge" name="belge" type="file" accept=".pdf,.doc,.docx,.jpg,.jpeg" className="sr-only" tabIndex={-1} aria-hidden="true"
           onChange={(e) => {
             // Büyük dosya sunucuya hiç gitmesin: Vercel ~4,5 MB üstü isteği formun hata mesajı olmadan reddeder.
-            const f = e.currentTarget.files?.[0];
-            e.currentTarget.setCustomValidity(f && f.size > ATTACHMENT_MAX_BYTES ? t.belgeBuyuk : "");
-            e.currentTarget.reportValidity();
+            const f = e.currentTarget.files?.[0] ?? null;
+            const buyuk = !!f && f.size > ATTACHMENT_MAX_BYTES;
+            e.currentTarget.setCustomValidity(buyuk ? t.belgeBuyuk : "");
+            setBuyuk(buyuk);
+            setDosya(f?.name ?? "");
           }} />
-        <p className="text-xs mt-1.5" style={{ color: "var(--text-muted)" }}>{t.belgeHint}</p>
+        <div className="flex flex-wrap items-center gap-3">
+          <button type="button" onClick={() => fileRef.current?.click()} className="inline-flex items-center gap-2 px-3 py-2 text-sm font-semibold transition-colors"
+            style={{ border: "1px solid var(--border)", background: "var(--white)", color: "var(--text)", cursor: "pointer" }}>
+            <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48" />
+            </svg>
+            {dosya ? t.belgeDegistir : t.belge}
+          </button>
+          {dosya && (
+            <span className="inline-flex items-center gap-2 text-sm" style={{ color: buyuk ? "var(--danger)" : "var(--text)" }}>
+              <span className="truncate" style={{ maxWidth: "16rem" }}>{dosya}</span>
+              <button type="button" aria-label={t.belgeKaldir} title={t.belgeKaldir} onClick={temizle}
+                className="leading-none px-1" style={{ color: "var(--text-muted)", cursor: "pointer", fontSize: "1.125rem" }}>×</button>
+            </span>
+          )}
+        </div>
+        <p className="text-xs mt-1.5" role={buyuk ? "alert" : undefined} style={{ color: buyuk ? "var(--danger)" : "var(--text-muted)" }}>
+          {buyuk ? t.belgeBuyuk : t.belgeHint}
+        </p>
       </div>
 
       {/* Kademeli aydınlatma: kısa bilgi burada, tam metin ayrı sayfada */}
