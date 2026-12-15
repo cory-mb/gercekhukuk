@@ -2,6 +2,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import WhatsAppButton from "@/components/WhatsAppButton";
 import Analytics from "@/components/Analytics";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 import { localBusinessSchema } from "@/lib/schema";
 import { getPathPairs, getServices, getTools } from "@/lib/content";
 import { AXES, LINKS, SERVICE_LINKS, UI, type Lang } from "@/lib/dict";
@@ -37,6 +38,7 @@ export default function SiteShell({ lang, children }: { lang: Lang; children: Re
         <Footer lang={lang} groups={groups} />
         <WhatsAppButton lang={lang} />
         <Analytics />
+        <SpeedInsights />
       </body>
     </html>
   );
