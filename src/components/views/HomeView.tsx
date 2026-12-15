@@ -7,7 +7,8 @@ import { SITE_NAME, WHATSAPP_NUMBER, OFFICE_PHONE, OFFICE_PHONE_DISPLAY, EMAIL }
 
 const COPY = {
   tr: {
-    description: "Gerçek Hukuk ve Arabuluculuk Bürosu. Av. Kazım Onur Gerçek, avukat ve arabulucu. Şirketlere hukuki danışmanlık ve mevzuata uyum, dava ve uyuşmazlık çözümü, hukukta iş geliştirme ve kurumsallaşma.",
+    title: "Gerçek Hukuk ve Arabuluculuk Bürosu | Avukat, Kadıköy İstanbul",
+    description: "Av. Kazım Onur Gerçek, Kadıköy'de avukat ve arabulucu. Şirketlere danışmanlık ve mevzuata uyum; iş, aile, icra ve borçlar hukukunda dava ve uyuşmazlık çözümü.",
     kicker: "Av. Kazım Onur Gerçek · Avukat · Arabulucu",
     h1a: "Gerçek Hukuk ve", h1b: "Arabuluculuk Bürosu",
     lead: "Şirketlere hukuki danışmanlık ve mevzuata uyum, dava ve uyuşmazlık çözümü, hukukta iş geliştirme ve kurumsallaşma. İstanbul 1 No'lu Barosu.",
@@ -23,6 +24,7 @@ const COPY = {
     wa: "WhatsApp ile Yazın", location: "Konum", hours: "Çalışma Saatleri",
   },
   en: {
+    title: `${SITE_NAME} | Av. Kazım Onur Gerçek`,
     description: "Gerçek Hukuk ve Arabuluculuk Bürosu, Istanbul. Av. Kazım Onur Gerçek, attorney and mediator. Corporate advisory and regulatory compliance, litigation and dispute resolution, business development and institutionalisation.",
     kicker: "Av. Kazım Onur Gerçek · Attorney · Mediator",
     h1a: "Gerçek Hukuk ve", h1b: "Arabuluculuk Bürosu",
@@ -42,7 +44,7 @@ const COPY = {
 
 export const homeMetadata = (lang: Lang): Metadata => ({
   ...buildMetadata({ title: SITE_NAME, description: COPY[lang].description, path: lang === "tr" ? "" : "/en", lang }),
-  title: { absolute: `${SITE_NAME} | Av. Kazım Onur Gerçek` },
+  title: { absolute: COPY[lang].title },
 });
 
 export default function HomeView({ lang }: { lang: Lang }) {

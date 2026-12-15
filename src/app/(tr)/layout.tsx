@@ -9,7 +9,7 @@ export const metadata: Metadata = {
     template: `%s | ${SITE_NAME}`,
   },
   description:
-    "Gerçek Hukuk ve Arabuluculuk Bürosu. Av. Kazım Onur Gerçek, avukat ve arabulucu. Şirketlere hukuki danışmanlık ve mevzuata uyum, dava ve uyuşmazlık çözümü, hukukta iş geliştirme ve kurumsallaşma.",
+    "Av. Kazım Onur Gerçek, Kadıköy'de avukat ve arabulucu. Şirketlere danışmanlık ve mevzuata uyum; iş, aile, icra ve borçlar hukukunda dava ve uyuşmazlık çözümü.",
   metadataBase: new URL(SITE_URL),
   robots: { index: true, follow: true, "max-snippet": -1, "max-image-preview": "large" },
   verification: {

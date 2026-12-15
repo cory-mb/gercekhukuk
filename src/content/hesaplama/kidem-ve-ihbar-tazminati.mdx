@@ -5,7 +5,66 @@ description: "2026 kıdem tazminatı tavanıyla kıdem ve ihbar tazminatı hesap
 summary: "Giriş-çıkış tarihi ve brüt ücretle kıdem ve ihbar tazminatının brüt ve net tutarı."
 order: 1
 service: "is-hukuku"
+intro: |
+  Bu araç, işe giriş ve çıkış tarihi ile giydirilmiş aylık brüt ücrete göre kıdem ve ihbar tazminatının brüt ve net tutarını hesaplar. Kıdem tazminatında fesih tarihindeki tavan, ihbar tazminatında İş Kanunu'nun 17. maddesindeki bildirim süreleri esas alınır.
+
+  Sonuç bir ön hesaptır. Fesih nedeni, ücrete giren ek ödemeler ve somut olayın özellikleri tutarı değiştirebilir. İş sözleşmesinin sona ermesiyle ilgili hukuki destek için [İş Hukuku](/hizmetler/is-hukuku) sayfasına bakabilirsiniz.
+faqs:
+  - q: "Kıdem tazminatı nasıl hesaplanır?"
+    a: "Her tam çalışma yılı için 30 günlük giydirilmiş brüt ücret ödenir; bir yıldan artan süreler için aynı oranda ödeme yapılır. Hesapta kullanılan ücret, fesih tarihindeki kıdem tazminatı tavanını geçemez. Kıdem tazminatından yalnızca damga vergisi kesilir; gelir vergisi ve SGK primi kesilmez."
+  - q: "Giydirilmiş brüt ücret nedir?"
+    a: "Çıplak brüt ücrete, işçiye düzenli olarak sağlanan ve parayla ölçülebilen yemek, yol, ikramiye, prim gibi menfaatlerin aylık karşılığının eklenmesiyle bulunan ücrettir. Kıdem ve ihbar tazminatı bu ücret üzerinden hesaplanır."
+  - q: "İhbar süreleri ne kadardır?"
+    a: "İş Kanunu m. 17'ye göre bildirim süresi, iş ilişkisi 6 aydan az sürmüşse 2 hafta, 6 ay ile 1,5 yıl arasında 4 hafta, 1,5 yıl ile 3 yıl arasında 6 hafta, 3 yıldan fazla sürmüşse 8 haftadır. Bu süreye uyulmadan sözleşmeyi fesheden taraf, süreye ait ücret tutarında ihbar tazminatı öder."
+  - q: "İhbar tazminatından hangi kesintiler yapılır?"
+    a: "İhbar tazminatından gelir vergisi ve damga vergisi kesilir, SGK primi kesilmez. Gelir vergisi, çıkış yılında o güne kadar oluşan kümülatif vergi matrahına göre değişir; yıl içinde matrah yükseldikçe uygulanan dilim de yükselebilir."
+  - q: "Kıdem tazminatı tavanı hangi tarihe göre uygulanır?"
+    a: "İş sözleşmesinin sona erdiği tarihteki tavan uygulanır. Tavan yılda iki kez, Ocak ve Temmuz aylarında güncellenir. 1 Temmuz – 31 Aralık 2026 dönemi için tavan 73.729,87 TL'dir."
+  - q: "Kıdem ve ihbar tazminatı için dava açmadan önce arabulucuya gitmek gerekir mi?"
+    a: "Evet. Kıdem ve ihbar tazminatı alacakları için dava açmadan önce arabulucuya başvurmak dava şartıdır. Anlaşma sağlanamazsa dava açılabilir. Bu alacaklarda zamanaşımı süresi, sözleşmenin sona erdiği tarihten itibaren 5 yıldır."
 ---
+
+## Kıdem tazminatı nasıl hesaplanır?
+
+Kıdem tazminatı, her tam çalışma yılı için 30 günlük giydirilmiş brüt ücret üzerinden hesaplanır. Bir yıldan artan süreler gün hesabıyla orana vurulur. Araç bunu şöyle yapar: aylık brüt ücret (tavanı geçiyorsa tavan) × çalışılan gün ÷ 365.
+
+Kıdem tazminatına hak kazanmak için aynı işverene bağlı en az bir yıllık çalışma ve sözleşmenin kıdem tazminatı doğuracak şekilde sona ermesi gerekir. Brüt tutardan yalnızca binde 7,59 oranında damga vergisi kesilir.
+
+## İhbar tazminatı nasıl hesaplanır?
+
+İhbar tazminatı, bildirim süresine uyulmadan feshedilen belirsiz süreli iş sözleşmelerinde, süreye ait ücret tutarında ödenir. Araç, günlük brüt ücreti (aylık brüt ÷ 30) bildirim süresinin gün sayısıyla çarpar.
+
+<table className="tam">
+  <thead><tr><th>Çalışma süresi</th><th>Bildirim süresi</th></tr></thead>
+  <tbody>
+    <tr><td>6 aydan az</td><td>2 hafta</td></tr>
+    <tr><td>6 ay – 1,5 yıl</td><td>4 hafta</td></tr>
+    <tr><td>1,5 yıl – 3 yıl</td><td>6 hafta</td></tr>
+    <tr><td>3 yıldan fazla</td><td>8 hafta</td></tr>
+  </tbody>
+</table>
+
+İhbar tazminatından gelir vergisi ve damga vergisi kesilir. Gelir vergisi, çıkış yılında o güne kadar oluşan kümülatif matraha göre hesaplanır.
+
+## Örnek hesaplama
+
+İşe giriş 1 Mart 2023, çıkış 1 Aralık 2026, giydirilmiş aylık brüt ücret 60.000 TL olsun. Çıkış yılında başka gelir vergisi matrahı bulunmadığı varsayılmıştır.
+
+<table className="tam">
+  <thead><tr><th>Kalem</th><th>Tutar</th></tr></thead>
+  <tbody>
+    <tr><td>Çalışma süresi</td><td>1.371 gün</td></tr>
+    <tr><td>Kıdem tazminatı (brüt): 60.000 × 1.371 ÷ 365</td><td>225.369,86 TL</td></tr>
+    <tr><td>Damga vergisi</td><td>1.710,56 TL</td></tr>
+    <tr><td>Kıdem tazminatı (net)</td><td>223.659,30 TL</td></tr>
+    <tr><td>İhbar tazminatı (brüt): 8 hafta, 56 gün</td><td>112.000,00 TL</td></tr>
+    <tr><td>Gelir vergisi</td><td>16.800,00 TL</td></tr>
+    <tr><td>Damga vergisi</td><td>850,08 TL</td></tr>
+    <tr><td>İhbar tazminatı (net)</td><td>94.349,92 TL</td></tr>
+  </tbody>
+</table>
+
+Aynı örnekte ücret 90.000 TL olsaydı, kıdem tazminatı 73.729,87 TL tavan üzerinden hesaplanır ve brüt 276.941,51 TL olurdu. İhbar tazminatında tavan uygulanmaz.
 
 ## Kıdem tazminatı tavanı
 
