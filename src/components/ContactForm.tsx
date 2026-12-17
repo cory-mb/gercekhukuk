@@ -12,6 +12,7 @@ const TURNSTILE_SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY;
 type Turnstile = {
   render: (el: HTMLElement, opts: Record<string, unknown>) => string;
   reset: (id: string) => void;
+  getResponse: (id: string) => string | undefined;
   remove: (id: string) => void;
 };
 declare global {
@@ -57,8 +58,12 @@ export default function ContactForm({ lang = "tr" }: { lang?: Lang }) {
   const acilis = useRef(0);
   const tsRef = useRef<HTMLDivElement>(null);
   const tsId = useRef<string | null>(null);
+  const tsToken = useRef("");
   const gonder = (fd: FormData) => {
     fd.set("sure", String(Date.now() - acilis.current));
+    // Turnstile yanıt alanı widget'ın shadow DOM'unda kalabiliyor; jetonu forma kendimiz ekleyelim.
+    const token = tsToken.current || (tsId.current ? window.turnstile?.getResponse(tsId.current) : "") || "";
+    if (token) fd.set("cf-turnstile-response", token);
     formAction(fd);
   };
   const turnstileKur = () => {
@@ -67,6 +72,9 @@ export default function ContactForm({ lang = "tr" }: { lang?: Lang }) {
       sitekey: TURNSTILE_SITE_KEY,
       language: lang,
       appearance: "interaction-only",
+      callback: (t: string) => { tsToken.current = t; },
+      "expired-callback": () => { tsToken.current = ""; },
+      "error-callback": () => { tsToken.current = ""; },
     });
   };
   const temizle = () => {
@@ -89,7 +97,10 @@ export default function ContactForm({ lang = "tr" }: { lang?: Lang }) {
   useEffect(() => {
     if (state?.ok) track("contact_form_sent");
     // Turnstile jetonu tek kullanımlık: her gönderimden sonra yenilensin.
-    else if (state && tsId.current) window.turnstile?.reset(tsId.current);
+    else if (state && tsId.current) {
+      tsToken.current = "";
+      window.turnstile?.reset(tsId.current);
+    }
   }, [state]);
 
   if (state?.ok) {

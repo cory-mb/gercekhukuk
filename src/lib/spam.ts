@@ -18,7 +18,10 @@ export function turnstileEnabled(): boolean {
 }
 
 export async function verifyTurnstile(token: string, ip?: string | null): Promise<boolean> {
-  if (!token) return false;
+  if (!token) {
+    console.warn("contact: Turnstile jetonu gelmedi");
+    return false;
+  }
   try {
     const res = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", {
       method: "POST",
