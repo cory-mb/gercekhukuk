@@ -27,7 +27,7 @@ export const SERVICE_LINKS = {
     { href: "/hizmetler/arabuluculuk", label: "Arabuluculuk" },
   ],
   en: [
-    { href: "/en/services/foundation-university-disputes", label: "Foundation University Disputes" },
+    { href: "/en/services/foundation-university-disputes", label: "Higher Education Law" },
     { href: "/en/services/associate-professorship-annulment-actions", label: "Associate Professorship Annulment Actions" },
     { href: "/en/services/employment-law", label: "Employment Law" },
     { href: "/en/services/corporate-law-and-contract-management", label: "Corporate Law and Contract Management" },

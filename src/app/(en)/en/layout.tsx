@@ -9,7 +9,7 @@ export const metadata: Metadata = {
     template: `%s | ${SITE_NAME}`,
   },
   description:
-    "Gerçek Hukuk ve Arabuluculuk Bürosu, Istanbul. Av. Kazım Onur Gerçek, attorney and mediator. Corporate advisory and compliance, litigation and dispute resolution, mediation.",
+    "Av. Kazım Onur Gerçek, lawyer and mediator in Kadıköy, Istanbul. Corporate advisory and compliance; disputes in employment, family, enforcement and contract law.",
   metadataBase: new URL(SITE_URL),
   robots: { index: true, follow: true, "max-snippet": -1, "max-image-preview": "large" },
   openGraph: {

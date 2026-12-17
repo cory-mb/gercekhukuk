@@ -7,7 +7,66 @@ description: "Calculate Turkish severance pay (kıdem tazminatı) and notice pay
 summary: "Gross and net severance and notice pay from start date, termination date and gross pay."
 order: 1
 service: "employment-law"
+intro: |
+  This tool calculates the gross and net amounts of severance pay and notice pay from the start date, the termination date and the all-inclusive monthly gross pay. Severance pay is based on the ceiling in force on the termination date, and notice pay on the notice periods in Article 17 of the Labour Code.
+
+  The result is a preliminary estimate. The reason for termination, additional payments that count towards pay and the specific facts of the case may change the amount. For legal support on the end of an employment contract, see the [Employment Law](/en/services/employment-law) page.
+faqs:
+  - q: "How is severance pay calculated?"
+    a: "Thirty days' all-inclusive gross pay is paid for each full year of service, and periods of less than a year are paid at the same rate. The pay used in the calculation may not exceed the severance pay ceiling in force on the termination date. Only stamp duty is deducted from severance pay; no income tax or social security contributions are deducted."
+  - q: "What is all-inclusive gross pay?"
+    a: "It is the basic gross pay plus the monthly value of regular benefits that can be measured in money, such as meals, transport, bonuses and premiums. Severance pay and notice pay are calculated on this amount."
+  - q: "How long are the notice periods?"
+    a: "Under Article 17 of the Labour Code, the notice period is 2 weeks if the employment lasted less than 6 months, 4 weeks for 6 months to 1.5 years, 6 weeks for 1.5 to 3 years and 8 weeks for more than 3 years. A party that terminates the contract without observing this period pays notice pay equal to the wages for that period."
+  - q: "What is deducted from notice pay?"
+    a: "Income tax and stamp duty are deducted from notice pay; social security contributions are not. Income tax depends on the cumulative tax base accrued up to that date in the year of termination; as the base rises during the year, a higher bracket may apply."
+  - q: "Which date determines the severance pay ceiling?"
+    a: "The ceiling in force on the date the employment contract ends applies. The ceiling is updated twice a year, in January and July. For the period 1 July – 31 December 2026 the ceiling is TRY 73,729.87."
+  - q: "Do I have to go to a mediator before suing for severance and notice pay?"
+    a: "Yes. Applying to a mediator before filing a lawsuit is a precondition to suing for severance and notice pay claims. If no settlement is reached, a lawsuit may be filed. The limitation period for these claims is 5 years from the date the contract ends."
 ---
+
+## How is severance pay calculated?
+
+Severance pay is calculated on 30 days' all-inclusive gross pay for each full year of service. Periods beyond a full year are counted pro rata by days. The tool does this as follows: monthly gross pay (or the ceiling, if the pay exceeds it) × days worked ÷ 365.
+
+To be entitled to severance pay, the employee must have worked for the same employer for at least one year and the contract must have ended in a way that gives rise to severance pay. Only stamp duty at 0.759% is deducted from the gross amount.
+
+## How is notice pay calculated?
+
+Notice pay is paid, in an amount equal to the wages for the notice period, when an employment contract of indefinite duration is terminated without observing the notice period. The tool multiplies the daily gross pay (monthly gross ÷ 30) by the number of days in the notice period.
+
+<table className="tam">
+  <thead><tr><th>Length of service</th><th>Notice period</th></tr></thead>
+  <tbody>
+    <tr><td>Less than 6 months</td><td>2 weeks</td></tr>
+    <tr><td>6 months – 1.5 years</td><td>4 weeks</td></tr>
+    <tr><td>1.5 years – 3 years</td><td>6 weeks</td></tr>
+    <tr><td>More than 3 years</td><td>8 weeks</td></tr>
+  </tbody>
+</table>
+
+Income tax and stamp duty are deducted from notice pay. Income tax is calculated on the cumulative tax base accrued up to that date in the year of termination.
+
+## Example calculation
+
+Suppose the employee started on 1 March 2023, left on 1 December 2026 and had an all-inclusive monthly gross pay of TRY 60,000. It is assumed that there was no other income tax base in the year of termination.
+
+<table className="tam">
+  <thead><tr><th>Item</th><th>Amount</th></tr></thead>
+  <tbody>
+    <tr><td>Length of service</td><td>1,371 days</td></tr>
+    <tr><td>Severance pay (gross): 60,000 × 1,371 ÷ 365</td><td>TRY 225,369.86</td></tr>
+    <tr><td>Stamp duty</td><td>TRY 1,710.56</td></tr>
+    <tr><td>Severance pay (net)</td><td>TRY 223,659.30</td></tr>
+    <tr><td>Notice pay (gross): 8 weeks, 56 days</td><td>TRY 112,000.00</td></tr>
+    <tr><td>Income tax</td><td>TRY 16,800.00</td></tr>
+    <tr><td>Stamp duty</td><td>TRY 850.08</td></tr>
+    <tr><td>Notice pay (net)</td><td>TRY 94,349.92</td></tr>
+  </tbody>
+</table>
+
+In the same example, if the pay had been TRY 90,000, severance pay would be calculated on the ceiling of TRY 73,729.87 and the gross amount would be TRY 276,941.51. No ceiling applies to notice pay.
 
 ## Severance pay ceiling
 

@@ -24,8 +24,8 @@ const COPY = {
     wa: "WhatsApp ile Yazın", location: "Konum", hours: "Çalışma Saatleri",
   },
   en: {
-    title: `${SITE_NAME} | Av. Kazım Onur Gerçek`,
-    description: "Gerçek Hukuk ve Arabuluculuk Bürosu, Istanbul. Av. Kazım Onur Gerçek, attorney and mediator. Corporate advisory and regulatory compliance, litigation and dispute resolution, business development and institutionalisation.",
+    title: "Gerçek Hukuk ve Arabuluculuk Bürosu | Lawyer, Kadıköy Istanbul",
+    description: "Av. Kazım Onur Gerçek, lawyer and mediator in Kadıköy, Istanbul. Corporate advisory and compliance; disputes in employment, family, enforcement and contract law.",
     kicker: "Av. Kazım Onur Gerçek · Attorney · Mediator",
     h1a: "Gerçek Hukuk ve", h1b: "Arabuluculuk Bürosu",
     lead: "Corporate advisory and regulatory compliance, litigation and dispute resolution, business development and institutionalisation. Istanbul Bar Association.",
