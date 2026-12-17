@@ -1,10 +1,22 @@
 "use client";
 
 import { useActionState, useEffect, useRef, useState } from "react";
+import Script from "next/script";
 import { track } from "@/lib/track";
 import { sendContact, type ContactState } from "@/lib/contact-action";
 import { ATTACHMENT_MAX_BYTES } from "@/lib/contact";
 import { LINKS, SERVICE_LINKS, type Lang } from "@/lib/dict";
+
+// Cloudflare Turnstile (bot koruması). Anahtar tanımlı değilse widget hiç yüklenmez.
+const TURNSTILE_SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY;
+type Turnstile = {
+  render: (el: HTMLElement, opts: Record<string, unknown>) => string;
+  reset: (id: string) => void;
+  remove: (id: string) => void;
+};
+declare global {
+  interface Window { turnstile?: Turnstile }
+}
 
 const T = {
   tr: {
@@ -14,7 +26,7 @@ const T = {
     online: "Online görüşme", diger: "Diğer", mesaj: "Mesaj", mesajPh: "Konuyu kısaca açıklayın...",
     noticeTitle: "Kişisel verileriniz hakkında kısa bilgi:",
     notice:
-      "Veri sorumlusu Av. Kazım Onur Gerçek'tir. Formdaki bilgileriniz, talebinizi yanıtlamak ve randevu sürecini yürütmek amacıyla, sözleşmenin kurulmasıyla doğrudan ilgili olması hukuki sebebine (KVKK m.5/2-c) dayanılarak işlenir. Mesajınız, sunucuları yurt dışında bulunan barındırma ve e-posta hizmet sağlayıcıları üzerinden iletilir. Lütfen bu formda sağlık, ceza mahkûmiyeti gibi özel nitelikli kişisel veri paylaşmayınız. Haklarınız ve ayrıntılar için",
+      "Veri sorumlusu Av. Kazım Onur Gerçek'tir. Formdaki bilgileriniz, talebinizi yanıtlamak ve randevu sürecini yürütmek amacıyla, sözleşmenin kurulmasıyla doğrudan ilgili olması hukuki sebebine (KVKK m.5/2-c) dayanılarak işlenir. Mesajınız, sunucuları yurt dışında bulunan barındırma ve e-posta hizmet sağlayıcıları üzerinden iletilir; formun kötüye kullanımını önlemek için Cloudflare bot koruması kullanılır. Lütfen bu formda sağlık, ceza mahkûmiyeti gibi özel nitelikli kişisel veri paylaşmayınız. Haklarınız ve ayrıntılar için",
     noticeLink: "Aydınlatma Metni",
     check: "Kişisel Verilerin İşlenmesi Hakkında Aydınlatma Metni'ni okudum.",
     send: "Mesaj Gönder", sending: "Gönderiliyor...",
@@ -27,7 +39,7 @@ const T = {
     online: "Online consultation", diger: "Other", mesaj: "Message", mesajPh: "Briefly describe your matter...",
     noticeTitle: "About your personal data:",
     notice:
-      "The data controller is Av. Kazım Onur Gerçek. The information in this form is processed to answer your request and arrange an appointment, on the legal ground that it is directly related to entering into a contract (Turkish Data Protection Law, Art. 5(2)(c)). Your message is transmitted through hosting and email providers with servers outside Turkey. Please do not share special category data such as health or criminal record information in this form. For your rights and further details, see the",
+      "The data controller is Av. Kazım Onur Gerçek. The information in this form is processed to answer your request and arrange an appointment, on the legal ground that it is directly related to entering into a contract (Turkish Data Protection Law, Art. 5(2)(c)). Your message is transmitted through hosting and email providers with servers outside Turkey, and Cloudflare bot protection is used to prevent abuse of the form. Please do not share special category data such as health or criminal record information in this form. For your rights and further details, see the",
     noticeLink: "Privacy Notice",
     check: "I have read the Privacy Notice.",
     send: "Send Message", sending: "Sending...",
@@ -41,6 +53,22 @@ export default function ContactForm({ lang = "tr" }: { lang?: Lang }) {
   const fileRef = useRef<HTMLInputElement>(null);
   const [dosya, setDosya] = useState("");
   const [buyuk, setBuyuk] = useState(false);
+  // Formun ne kadar sürede doldurulduğu sunucuya iletilir; birkaç saniyede gönderilen form bot sayılır.
+  const acilis = useRef(0);
+  const tsRef = useRef<HTMLDivElement>(null);
+  const tsId = useRef<string | null>(null);
+  const gonder = (fd: FormData) => {
+    fd.set("sure", String(Date.now() - acilis.current));
+    formAction(fd);
+  };
+  const turnstileKur = () => {
+    if (!TURNSTILE_SITE_KEY || !tsRef.current || tsId.current || !window.turnstile) return;
+    tsId.current = window.turnstile.render(tsRef.current, {
+      sitekey: TURNSTILE_SITE_KEY,
+      language: lang,
+      appearance: "interaction-only",
+    });
+  };
   const temizle = () => {
     if (fileRef.current) {
       fileRef.current.value = "";
@@ -51,7 +79,17 @@ export default function ContactForm({ lang = "tr" }: { lang?: Lang }) {
   };
 
   useEffect(() => {
+    acilis.current = Date.now();
+    return () => {
+      if (tsId.current) window.turnstile?.remove(tsId.current);
+      tsId.current = null;
+    };
+  }, []);
+
+  useEffect(() => {
     if (state?.ok) track("contact_form_sent");
+    // Turnstile jetonu tek kullanımlık: her gönderimden sonra yenilensin.
+    else if (state && tsId.current) window.turnstile?.reset(tsId.current);
   }, [state]);
 
   if (state?.ok) {
@@ -75,7 +113,7 @@ export default function ContactForm({ lang = "tr" }: { lang?: Lang }) {
 
   // React gönderimden sonra formu sıfırlar; ataş düğmesinin gösterdiği dosya adı da sıfırlansın.
   return (
-    <form action={formAction} onReset={() => { setDosya(""); setBuyuk(false); }} className="space-y-4">
+    <form action={gonder} onReset={() => { setDosya(""); setBuyuk(false); }} className="space-y-4">
       <input type="hidden" name="lang" value={lang} />
       {/* Honeypot: insanlar görmez, botlar doldurur */}
       <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" style={{ position: "absolute", left: "-9999px" }} />
@@ -166,6 +204,13 @@ export default function ContactForm({ lang = "tr" }: { lang?: Lang }) {
           {t.check} *
         </label>
       </div>
+
+      {TURNSTILE_SITE_KEY && (
+        <>
+          <Script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" onReady={turnstileKur} />
+          <div ref={tsRef} />
+        </>
+      )}
 
       {state?.error && (
         <p role="alert" className="text-sm" style={{ color: "var(--danger)" }}>

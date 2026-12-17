@@ -42,6 +42,11 @@ export default function KvkkPage() {
           sunucu kayıtlarında IP adresi, bağlantı tarih ve saati ile tarayıcı bilgileri tutulabilir. Sitemizde reklam veya takip amaçlı
           çerez kullanılmamaktadır.
         </p>
+        <p>
+          İletişim formunun otomatik yazılımlarca (spam) kötüye kullanılmasını önlemek amacıyla, form sayfasında Cloudflare Turnstile bot
+          koruma hizmeti kullanılır. Bu hizmet, ziyaretçinin bot olup olmadığını değerlendirmek için IP adresi ve tarayıcı bilgilerini
+          işler; reklam veya takip amacı taşımaz.
+        </p>
 
         <h2>Kişisel Verilerinizin İşlenme Amaçları ve Hukuki Sebebi</h2>
         <p>
@@ -50,13 +55,13 @@ export default function KvkkPage() {
         </p>
         <p>
           İletişim formu ile paylaştığınız veriler, bir sözleşmenin kurulmasıyla doğrudan ilgili olması (KVKK m.5/2-c); sunucu kayıtları
-          ise ilgili kişinin temel hak ve özgürlüklerine zarar vermemek kaydıyla veri sorumlusunun meşru menfaati (KVKK m.5/2-f) hukuki
+          ve bot koruması kapsamındaki veriler ise ilgili kişinin temel hak ve özgürlüklerine zarar vermemek kaydıyla veri sorumlusunun meşru menfaati (KVKK m.5/2-f) hukuki
           sebebine dayanılarak işlenir.
         </p>
 
         <h2>İşlenen Kişisel Verilerinizin Kimlere ve Hangi Amaçla Aktarılabileceği</h2>
         <p>
-          İnternet sitemizin barındırma hizmetini ve form mesajlarının iletildiği e-posta altyapısını sunucuları yurt dışında bulunan
+          İnternet sitemizin barındırma hizmetini, form mesajlarının iletildiği e-posta altyapısını ve formdaki bot koruma hizmetini sunucuları yurt dışında bulunan
           hizmet sağlayıcılardan almaktayız. Bu nedenle kişisel verileriniz, yalnızca yukarıdaki amaçlarla sınırlı olarak ve KVKK&apos;nın
           9. maddesinde öngörülen şartlar çerçevesinde bu hizmet sağlayıcıların yurt dışındaki sunucularına aktarılmaktadır.
         </p>

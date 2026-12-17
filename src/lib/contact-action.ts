@@ -2,6 +2,8 @@
 
 import { EMAIL } from "@/lib/schema";
 import { validateContact, validateAttachment } from "@/lib/contact";
+import { botSignal, turnstileEnabled, verifyTurnstile } from "@/lib/spam";
+import { headers } from "next/headers";
 
 export type ContactState = { ok: boolean; error?: string } | null;
 
@@ -12,6 +14,7 @@ const ERRORS = {
     email: "Lütfen geçerli bir e-posta adresi girin.",
     attachmentType: "Ek yalnızca PDF, Word (doc, docx) veya JPG olabilir.",
     attachmentSize: "Ek dosya en fazla 4 MB olabilir.",
+    captcha: "Güvenlik doğrulaması tamamlanamadı. Lütfen birkaç saniye bekleyip tekrar gönderin.",
     send: `Mesajınız şu anda iletilemedi. Lütfen ${EMAIL} adresine e-posta gönderin veya telefonla ulaşın.`,
   },
   en: {
@@ -20,15 +23,27 @@ const ERRORS = {
     email: "Please enter a valid email address.",
     attachmentType: "The attachment must be a PDF, Word (doc, docx) or JPG file.",
     attachmentSize: "The attachment may be at most 4 MB.",
+    captcha: "The security check could not be completed. Please wait a few seconds and send again.",
     send: `Your message could not be sent. Please email ${EMAIL} or call us.`,
   },
 };
 
 export async function sendContact(_prev: ContactState, form: FormData): Promise<ContactState> {
-  // Honeypot doluysa bot: başarılı gibi dön, gönderme.
-  if (form.get("website")) return { ok: true };
+  // Gizli alan dolu ya da form birkaç saniyede gönderilmişse bot: başarılı gibi dön, gönderme.
+  const bot = botSignal(form);
+  if (bot) {
+    console.warn("contact: bot engellendi", bot);
+    return { ok: true };
+  }
 
   const E = ERRORS[form.get("lang") === "en" ? "en" : "tr"];
+  if (turnstileEnabled()) {
+    const h = await headers();
+    const ip = h.get("x-real-ip") ?? h.get("x-forwarded-for")?.split(",")[0]?.trim();
+    if (!(await verifyTurnstile(String(form.get("cf-turnstile-response") ?? ""), ip))) {
+      return { ok: false, error: E.captcha };
+    }
+  }
   const v = validateContact(form);
   if ("error" in v) return { ok: false, error: E[v.error] };
   const f = v.fields;

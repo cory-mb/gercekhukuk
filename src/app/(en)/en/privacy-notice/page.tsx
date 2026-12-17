@@ -43,6 +43,10 @@ export default function PrivacyNoticePage() {
           When you visit the website, the hosting provider&apos;s server logs may record your IP address, connection date and time and browser
           information to keep the site secure and running. The site does not use advertising or tracking cookies.
         </p>
+        <p>
+          To prevent automated abuse (spam) of the contact form, the form page uses the Cloudflare Turnstile bot protection service. It
+          processes your IP address and browser information to assess whether the visitor is a bot; it is not used for advertising or tracking.
+        </p>
 
         <h2>Purposes and legal grounds</h2>
         <p>
@@ -51,13 +55,13 @@ export default function PrivacyNoticePage() {
         </p>
         <p>
           Data you share through the contact form is processed on the ground that it is directly related to entering into a contract (KVKK
-          Art. 5(2)(c)); server logs are processed on the ground of the controller&apos;s legitimate interest, provided it does not harm your
+          Art. 5(2)(c)); server logs and bot protection data are processed on the ground of the controller&apos;s legitimate interest, provided it does not harm your
           fundamental rights and freedoms (KVKK Art. 5(2)(f)).
         </p>
 
         <h2>To whom and why personal data may be transferred</h2>
         <p>
-          Our website hosting and the email service through which form messages are delivered are provided by companies with servers outside
+          Our website hosting, the email service through which form messages are delivered and the form&apos;s bot protection service are provided by companies with servers outside
           Turkey. Your personal data is therefore transferred to those providers&apos; servers abroad, only for the purposes above and under the
           conditions set out in Article 9 of the KVKK.
         </p>
