@@ -49,3 +49,14 @@ export const ARABULUCULUK_SERI = { esik: 10, ticari: 7500, diger: 6000 };
 
 // Savcılığa (Adalet Bakanlığı bütçesinden ödeme) kesilen makbuz oranları. Tarife ücreti burada KDV DAHİL toplamdır.
 export const MAKBUZ = { saat: 2, kdv: 0.2, stopaj: 0.2, damga: 0.00948 };
+
+// Kira artış tavanı (TBK m.344): TÜİK TÜFE on iki aylık ortalamalara göre değişim (%).
+// Anahtar = kira yenileme ayı; değer bir önceki ayın bülteninde açıklanan orandır (ör. 2026-12 → Kasım 2026 verisi).
+// Bakım: TÜİK her ayın 3'ünde bülten yayımlar; yeni ayı sona ekleyin. 2024-07 öncesi konutta %25 sınırı vardı, o yüzden listede yok.
+export const KIRA_ARTIS_ORANLARI: Record<string, number> = {
+  "2024-07": 65.07, "2024-08": 65.93, "2024-09": 64.91, "2024-10": 63.47, "2024-11": 62.02, "2024-12": 60.45,
+  "2025-01": 58.51, "2025-02": 56.35, "2025-03": 53.83, "2025-04": 51.26, "2025-05": 48.73, "2025-06": 45.8,
+  "2025-07": 43.23, "2025-08": 41.13, "2025-09": 39.62, "2025-10": 38.36, "2025-11": 37.15, "2025-12": 35.91,
+  "2026-01": 34.88, "2026-02": 33.98, "2026-03": 33.39, "2026-04": 32.82, "2026-05": 32.43, "2026-06": 32.24,
+  "2026-07": 32.03, "2026-08": 31.9, "2026-09": 31.79, "2026-10": 31.49, "2026-11": 31.23, "2026-12": 31.13,
+};

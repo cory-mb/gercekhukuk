@@ -16,7 +16,7 @@ export default function KvkkPage() {
   return (
     <>
       <div className="page-header">
-        <div className="max-w-4xl mx-auto px-6 lg:px-12">
+        <div className="max-w-7xl mx-auto [&>*]:max-w-4xl px-6 lg:px-12">
           <Breadcrumb items={[{ label: "KVKK Aydınlatma Metni", href: "/kvkk" }]} />
           <h1 style={{ fontFamily: "'EB Garamond', serif", fontSize: "clamp(1.75rem, 3vw, 2.5rem)", fontWeight: 500, color: "var(--text)", marginTop: "1.5rem", lineHeight: 1.15 }}>
             Kişisel Verilerin İşlenmesi Hakkında Aydınlatma Metni
@@ -24,7 +24,7 @@ export default function KvkkPage() {
         </div>
       </div>
 
-      <div className="max-w-4xl mx-auto px-6 lg:px-12 py-14 prose-content">
+      <div className="max-w-7xl mx-auto [&>*]:max-w-4xl px-6 lg:px-12 py-14 prose-content">
         <p>
           Gerçek Hukuk ve Arabuluculuk Bürosu olarak, internet sitemizi kullanmanız sırasında elde edilen kişisel verilerinizi, 6698 sayılı
           Kişisel Verilerin Korunması Kanunu (&quot;KVKK&quot;) ve ilgili mevzuat kapsamında, veri sorumlusu sıfatıyla aşağıda açıklanan

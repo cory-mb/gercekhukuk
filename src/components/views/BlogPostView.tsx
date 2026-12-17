@@ -37,7 +37,7 @@ export default function BlogPostView({ lang, slug }: { lang: Lang; slug: string 
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
 
       <div className="page-header">
-        <div className="max-w-3xl mx-auto px-6 lg:px-12">
+        <div className="max-w-7xl mx-auto [&>*]:max-w-4xl px-6 lg:px-12">
           <Breadcrumb
             lang={lang}
             items={[
@@ -48,7 +48,7 @@ export default function BlogPostView({ lang, slug }: { lang: Lang; slug: string 
         </div>
       </div>
 
-      <article className="max-w-3xl mx-auto px-6 lg:px-12 py-14">
+      <article className="max-w-7xl mx-auto [&>*]:max-w-4xl px-6 lg:px-12 py-14">
         <p style={{ fontFamily: "'Lato', sans-serif", fontSize: "0.5625rem", fontWeight: 700, letterSpacing: "0.16em", textTransform: "uppercase", color: "var(--gold)", marginBottom: "1rem" }}>
           {post.category}
         </p>

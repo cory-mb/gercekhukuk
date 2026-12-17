@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { arabuluculukUcreti, faizHesapla, kidemIhbar, kiraArtis, savcilikMakbuzu, sayi as num, type ArabuluculukTuru } from "@/lib/hesaplama/index.ts";
-import { ARABULUCULUK_TURLERI, MAKBUZ } from "@/lib/hesaplama/parametreler.ts";
+import { ARABULUCULUK_TURLERI, KIRA_ARTIS_ORANLARI, MAKBUZ } from "@/lib/hesaplama/parametreler.ts";
 
 type Lang = "tr" | "en";
 
@@ -12,7 +12,8 @@ const T = {
     kidem: "Kıdem tazminatı", ihbar: "İhbar tazminatı", brut: "Brüt", damga: "Damga vergisi", gelir: "Gelir vergisi", net: "Net",
     sure: "Çalışma süresi", gun: "gün", hafta: "hafta", tavanNot: "Ücret kıdem tavanını aştığı için tavan esas alındı:", tavanYok: "Bu çıkış tarihi için tavan tanımlı değil; kıdem tazminatı hesaplanmadı.",
     kidemYok: "Bir yıldan az çalışmada kıdem tazminatı hakkı doğmaz.",
-    kira: "Mevcut aylık kira", oran: "Artış oranı (%)", artis: "Artış tutarı", yeni: "Yeni kira",
+    kira: "Mevcut aylık kira", oran: "Artış oranı (TÜFE 12 aylık ortalama)", artis: "Artış tutarı", yeni: "Yeni kira", yil: "Kira yenileme yılı", ay: "Kira yenileme ayı",
+    oranNot: "Oran, yenileme ayından önceki aya ait TÜİK bülteninde açıklanan 12 aylık ortalama TÜFE değişimidir (TBK m.344 üst sınırı).",
     tur: "Uyuşmazlık türü", taraf: "Taraf sayısı", sonuc: "Sonuç", anlasma: "Anlaşma sağlandı", anlasmama: "Anlaşma sağlanamadı", tutar: "Anlaşılan tutar",
     ucretSonuc: "Arabuluculuk ücreti", nispi: "Nispi hesap", asgari: "Asgari ücret", saat: "Saat ücreti", arabulucu: "Arabulucu sayısı", kisiBasi: "Arabulucu başına", seri: "Seri uyuşmazlık (aynı taraflı, bir ayda en az 10 başvuru)",
     anapara: "Ana para", faizOrani: "Faiz oranı (% yıllık)", bas: "Başlangıç tarihi", bit: "Bitiş tarihi", esasGun: "Faize esas gün", gunSayisi: "Gün", faiz: "Faiz tutarı", toplam: "Toplam",
@@ -22,7 +23,8 @@ const T = {
     kidem: "Severance pay", ihbar: "Notice pay", brut: "Gross", damga: "Stamp duty", gelir: "Income tax", net: "Net",
     sure: "Length of service", gun: "days", hafta: "weeks", tavanNot: "Pay exceeds the severance ceiling, so the ceiling was used:", tavanYok: "No ceiling is defined for this termination date; severance pay was not calculated.",
     kidemYok: "Severance pay requires at least one year of service.",
-    kira: "Current monthly rent", oran: "Increase rate (%)", artis: "Increase", yeni: "New rent",
+    kira: "Current monthly rent", oran: "Increase rate (12-month average CPI)", artis: "Increase", yeni: "New rent", yil: "Renewal year", ay: "Renewal month",
+    oranNot: "The rate is the 12-month average CPI change in the TÜİK bulletin for the month before renewal (the legal cap under Art. 344 of the Code of Obligations).",
     tur: "Dispute type", taraf: "Number of parties", sonuc: "Outcome", anlasma: "Settlement reached", anlasmama: "No settlement", tutar: "Settlement amount",
     ucretSonuc: "Mediation fee", nispi: "Proportional fee", asgari: "Minimum fee", saat: "Hourly fee", arabulucu: "Number of mediators", kisiBasi: "Per mediator", seri: "Serial disputes (same party, at least 10 filings in a month)",
     anapara: "Principal", faizOrani: "Interest rate (% per year)", bas: "Start date", bit: "End date", esasGun: "Day-count basis", gunSayisi: "Days", faiz: "Interest", toplam: "Total",
@@ -118,20 +120,44 @@ function Kidem({ lang }: { lang: Lang }) {
   );
 }
 
+const KIRA_AYLARI = Object.keys(KIRA_ARTIS_ORANLARI).sort();
+const KIRA_YILLARI = [...new Set(KIRA_AYLARI.map((a) => a.slice(0, 4)))].reverse();
+const ayAdi = (lang: Lang, ay: string) =>
+  new Intl.DateTimeFormat(lang === "tr" ? "tr-TR" : "en-GB", { month: "long", timeZone: "UTC" }).format(new Date(`${ay}-01T00:00:00Z`));
+const yuzde = (lang: Lang, n: number) =>
+  lang === "tr" ? `%${n.toLocaleString("tr-TR", { minimumFractionDigits: 2 })}` : `${n.toLocaleString("en-GB", { minimumFractionDigits: 2 })}%`;
+
 function Kira({ lang }: { lang: Lang }) {
   const t = T[lang];
   const m = money(lang);
   const [kira, setKira] = useState("");
-  const [oran, setOran] = useState("");
-  const r = kira && oran ? kiraArtis(num(kira), num(oran)) : null;
+  const [donem, setDonem] = useState(KIRA_AYLARI[KIRA_AYLARI.length - 1]);
+  const yil = donem.slice(0, 4);
+  const oran = KIRA_ARTIS_ORANLARI[donem];
+  const r = kira ? kiraArtis(num(kira), oran) : null;
+  const yilSec = (y: string) => {
+    const ayni = `${y}-${donem.slice(5)}`;
+    setDonem(KIRA_ARTIS_ORANLARI[ayni] !== undefined ? ayni : KIRA_AYLARI.filter((a) => a.startsWith(y)).pop()!);
+  };
 
   return (
     <div style={box}>
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <Field label={t.kira}><input inputMode="decimal" value={kira} onChange={(e) => setKira(e.target.value)} style={inputStyle} placeholder="20000" /></Field>
-        <Field label={t.oran}><input inputMode="decimal" value={oran} onChange={(e) => setOran(e.target.value)} style={inputStyle} /></Field>
+        <Field label={t.oran}><input readOnly value={yuzde(lang, oran)} style={{ ...inputStyle, background: "var(--stone)", fontWeight: 700 }} /></Field>
+        <Field label={t.ay}>
+          <select value={donem} onChange={(e) => setDonem(e.target.value)} style={inputStyle}>
+            {KIRA_AYLARI.filter((a) => a.startsWith(yil)).map((a) => <option key={a} value={a}>{ayAdi(lang, a)}</option>)}
+          </select>
+        </Field>
+        <Field label={t.yil}>
+          <select value={yil} onChange={(e) => yilSec(e.target.value)} style={inputStyle}>
+            {KIRA_YILLARI.map((y) => <option key={y} value={y}>{y}</option>)}
+          </select>
+        </Field>
       </div>
-      {r && <Rows rows={[[t.artis, m(r.artis)], [t.yeni, m(r.yeniKira), true]]} />}
+      <p style={{ marginTop: "1rem", fontSize: "0.8125rem", color: "var(--text-muted)" }}>{t.oranNot}</p>
+      {r && <Rows rows={[[`${t.artis} (${yuzde(lang, oran)})`, m(r.artis)], [t.yeni, m(r.yeniKira), true]]} />}
     </div>
   );
 }

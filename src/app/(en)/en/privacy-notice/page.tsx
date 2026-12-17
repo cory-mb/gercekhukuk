@@ -16,7 +16,7 @@ export default function PrivacyNoticePage() {
   return (
     <>
       <div className="page-header">
-        <div className="max-w-4xl mx-auto px-6 lg:px-12">
+        <div className="max-w-7xl mx-auto [&>*]:max-w-4xl px-6 lg:px-12">
           <Breadcrumb lang="en" items={[{ label: "Privacy Notice", href: "/en/privacy-notice" }]} />
           <h1 style={{ fontFamily: "'EB Garamond', serif", fontSize: "clamp(1.75rem, 3vw, 2.5rem)", fontWeight: 500, color: "var(--text)", marginTop: "1.5rem", lineHeight: 1.15 }}>
             Privacy Notice on the Processing of Personal Data
@@ -24,7 +24,7 @@ export default function PrivacyNoticePage() {
         </div>
       </div>
 
-      <div className="max-w-4xl mx-auto px-6 lg:px-12 py-14 prose-content">
+      <div className="max-w-7xl mx-auto [&>*]:max-w-4xl px-6 lg:px-12 py-14 prose-content">
         <p>
           <em>This is an English translation of our <a href="/kvkk" lang="tr">Turkish privacy notice</a>. In case of any discrepancy, the Turkish text prevails.</em>
         </p>

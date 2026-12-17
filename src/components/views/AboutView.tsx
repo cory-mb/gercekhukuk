@@ -63,7 +63,7 @@ export default function AboutView({ lang }: { lang: Lang }) {
     <article>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema()) }} />
       <div className="page-header">
-        <div className="max-w-5xl mx-auto px-6 lg:px-12">
+        <div className="max-w-7xl mx-auto px-6 lg:px-12">
           <Breadcrumb lang={lang} items={[{ label: t.about, href: LINKS[lang].about }]} />
           <h1 style={{ fontFamily: "'EB Garamond', serif", fontSize: "clamp(1.875rem, 3.5vw, 2.75rem)", fontWeight: 500, color: "var(--text)", marginTop: "1.5rem", lineHeight: 1.15 }}>
             Av. Kazım Onur Gerçek LL.M
@@ -74,7 +74,7 @@ export default function AboutView({ lang }: { lang: Lang }) {
         </div>
       </div>
 
-      <div className="max-w-5xl mx-auto px-6 lg:px-12 py-14">
+      <div className="max-w-7xl mx-auto px-6 lg:px-12 py-14">
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-12 lg:gap-16">
           {/* Sidebar */}
           <aside className="lg:col-span-1">

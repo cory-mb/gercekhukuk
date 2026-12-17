@@ -2,6 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { arabuluculukUcreti, faizHesapla, kidemIhbar, kiraArtis, savcilikMakbuzu, sayi } from "./index.ts";
 import { validateContact } from "../contact.ts";
+import { KIRA_ARTIS_ORANLARI } from "./parametreler.ts";
 
 test("kıdem ve ihbar: 6 yıl 9 ay, tavan altı", () => {
   const r = kidemIhbar("2020-01-01", "2026-10-01", 50000)!;
@@ -89,4 +90,16 @@ test("iletişim formu doğrulaması", () => {
   assert.deepEqual(validateContact(f({ ...ok, kvkk: "" })), { error: "required" });
   assert.deepEqual(validateContact(f({ ...ok, email: "yok" })), { error: "email" });
   assert.deepEqual(validateContact(f({ ...ok, mesaj: "x".repeat(5001) })), { error: "length" });
+});
+
+test("kira artış oranları: aylar sıralı, kesintisiz ve makul aralıkta", () => {
+  const aylar = Object.keys(KIRA_ARTIS_ORANLARI);
+  assert.deepEqual(aylar, [...aylar].sort());
+  for (let i = 1; i < aylar.length; i++) {
+    const [y, a] = aylar[i - 1].split("-").map(Number);
+    const sonraki = a === 12 ? `${y + 1}-01` : `${y}-${String(a + 1).padStart(2, "0")}`;
+    assert.equal(aylar[i], sonraki);
+  }
+  for (const o of Object.values(KIRA_ARTIS_ORANLARI)) assert.ok(o > 0 && o < 100);
+  assert.equal(KIRA_ARTIS_ORANLARI["2026-12"], 31.13);
 });

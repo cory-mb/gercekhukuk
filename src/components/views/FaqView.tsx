@@ -31,7 +31,7 @@ export default function FaqView({ lang }: { lang: Lang }) {
   return (
     <>
       <div className="page-header">
-        <div className="max-w-4xl mx-auto px-6 lg:px-12">
+        <div className="max-w-7xl mx-auto [&>*]:max-w-4xl px-6 lg:px-12">
           <Breadcrumb lang={lang} items={[{ label: c.h1, href: LINKS[lang].faq }]} />
           <h1 style={{ fontFamily: "'EB Garamond', serif", fontSize: "clamp(1.875rem, 3.5vw, 2.75rem)", fontWeight: 500, color: "var(--text)", marginTop: "1.5rem", lineHeight: 1.15 }}>
             {c.h1}
@@ -39,7 +39,7 @@ export default function FaqView({ lang }: { lang: Lang }) {
         </div>
       </div>
 
-      <div className="max-w-4xl mx-auto px-6 lg:px-12 py-14">
+      <div className="max-w-7xl mx-auto [&>*]:max-w-4xl px-6 lg:px-12 py-14">
         <p style={{ marginBottom: "2rem", fontSize: "0.9375rem", color: "var(--text-muted)" }}>{c.lead}</p>
 
         <FaqList lang={lang} groups={groups.flatMap((s) =>

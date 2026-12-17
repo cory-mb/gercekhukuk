@@ -32,7 +32,7 @@ export default function BlogIndexView({ lang }: { lang: Lang }) {
   return (
     <>
       <div className="page-header">
-        <div className="max-w-5xl mx-auto px-6 lg:px-12">
+        <div className="max-w-7xl mx-auto px-6 lg:px-12">
           <Breadcrumb lang={lang} items={[{ label: t.articles, href: base }]} />
           <h1 style={{ fontFamily: "'EB Garamond', serif", fontSize: "clamp(1.875rem, 3.5vw, 2.75rem)", fontWeight: 500, color: "var(--text)", marginTop: "1.5rem", lineHeight: 1.15 }}>
             {c.h1}
@@ -43,7 +43,7 @@ export default function BlogIndexView({ lang }: { lang: Lang }) {
         </div>
       </div>
 
-      <div className="max-w-5xl mx-auto px-6 lg:px-12 py-14">
+      <div className="max-w-7xl mx-auto px-6 lg:px-12 py-14">
         {posts.length === 0 ? (
           <p style={{ color: "var(--text-muted)", fontSize: "0.9375rem" }}>{t.noPosts}</p>
         ) : (

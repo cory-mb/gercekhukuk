@@ -31,7 +31,7 @@ export default function ServicesIndexView({ lang }: { lang: Lang }) {
   return (
     <>
       <div className="page-header">
-        <div className="max-w-5xl mx-auto px-6 lg:px-12">
+        <div className="max-w-7xl mx-auto px-6 lg:px-12">
           <Breadcrumb lang={lang} items={[{ label: t.services, href: LINKS[lang].services }]} />
           <h1 style={{ fontFamily: "'EB Garamond', serif", fontSize: "clamp(1.875rem, 3.5vw, 2.75rem)", fontWeight: 500, color: "var(--text)", marginTop: "1.5rem", lineHeight: 1.15 }}>
             {t.services}
@@ -42,7 +42,7 @@ export default function ServicesIndexView({ lang }: { lang: Lang }) {
         </div>
       </div>
 
-      <div className="max-w-5xl mx-auto px-6 lg:px-12 py-14" style={{ display: "flex", flexDirection: "column", gap: "3.5rem" }}>
+      <div className="max-w-7xl mx-auto px-6 lg:px-12 py-14" style={{ display: "flex", flexDirection: "column", gap: "3.5rem" }}>
         {AXES[lang].map((axis) => (
           <section key={axis.key}>
             <h2 className="section-label">{axis.label}</h2>
