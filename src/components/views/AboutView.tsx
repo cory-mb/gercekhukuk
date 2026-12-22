@@ -26,7 +26,7 @@ const COPY = {
     h3: "2014–2020",
     p3: "2014–2020 yılları arasında bir vakıf üniversitesinde kıdemli avukat olarak kurumun ve bağlı şirketlerinin dava ve sözleşme süreçlerini, KVKK uyum sürecini ve YÖK nezdindeki süreçlerini yürüttü.",
     h4: "Serbest Avukatlık ve Arabuluculuk (2020 – Günümüz)",
-    p4: "Ekim 2020'den bu yana serbest avukat olarak yükseköğretim, şirketler, iş, borçlar, icra hukuku, hukuki risk yönetimi, KVKK uyum, iş geliştirme ve kurumsallaşma gibi alanlarda çalışmaktadır. 2023'ten beri arabulucudur. İstanbul 1 No'lu Barosu üyesidir.",
+    p4: "Ekim 2020'den bu yana serbest avukat olarak yükseköğretim, şirketler, iş, borçlar, icra hukuku, hukuki risk yönetimi, KVKK uyum, hukuk bürosu yönetimi ve kurumsallaşma gibi alanlarda çalışmaktadır. 2023'ten beri arabulucudur. İstanbul 1 No'lu Barosu üyesidir.",
     areas: "Çalışma Alanları",
   },
   en: {
@@ -48,7 +48,7 @@ const COPY = {
     h3: "2014–2020",
     p3: "From 2014 to 2020 he was senior counsel at a foundation university, handling the litigation and contract matters of the university and its affiliated companies, its data protection (KVKK) compliance process and its proceedings before the Council of Higher Education (YÖK).",
     h4: "Independent Practice and Mediation (2020 – present)",
-    p4: "Since October 2020 he has practised independently in higher education, corporate, employment, obligations and enforcement law, legal risk management, data protection compliance, and business development and institutionalisation. He has been a mediator since 2023 and is a member of the Istanbul Bar Association.",
+    p4: "Since October 2020 he has practised independently in higher education, corporate, employment, obligations and enforcement law, legal risk management, data protection compliance, and law firm management and institutionalisation. He has been a mediator since 2023 and is a member of the Istanbul Bar Association.",
     areas: "Practice Areas",
   },
 };

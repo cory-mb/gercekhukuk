@@ -71,6 +71,10 @@ const nextConfig: NextConfig = {
       { source: "/hizmetler/sozlesmeler-hukuku", destination: "/hizmetler/sirketler-hukuku-ve-sozlesme-yonetimi", permanent: true },
       { source: "/hizmetler/kvkk-danismanligi", destination: "/hizmetler/hukuki-risk-yonetimi-ve-mevzuata-uyum", permanent: true },
       { source: "/hizmetler/idare-hukuku", destination: "/hizmetler/yuksekogrenim-hukuku", permanent: true },
+
+      // 22 Ara 2026: sayfa adı "Hukuk Bürosu Yönetimi ve Kurumsallaşma" oldu
+      { source: "/hizmetler/hukukta-is-gelistirme-ve-kurumsallasma", destination: "/hizmetler/hukuk-burosu-yonetimi-ve-kurumsallasma", permanent: true },
+      { source: "/en/services/business-development-for-law-firms", destination: "/en/services/law-firm-management-and-institutionalisation", permanent: true },
     ];
   },
 };

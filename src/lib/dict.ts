@@ -23,7 +23,7 @@ export const SERVICE_LINKS = {
     { href: "/hizmetler/icra-hukuku", label: "İcra Hukuku" },
     { href: "/hizmetler/aile-hukuku", label: "Aile Hukuku" },
     { href: "/hizmetler/hukuki-risk-yonetimi-ve-mevzuata-uyum", label: "Hukuki Risk Yönetimi ve Mevzuata Uyum" },
-    { href: "/hizmetler/hukukta-is-gelistirme-ve-kurumsallasma", label: "Hukukta İş Geliştirme ve Kurumsallaşma" },
+    { href: "/hizmetler/hukuk-burosu-yonetimi-ve-kurumsallasma", label: "Hukuk Bürosu Yönetimi ve Kurumsallaşma" },
     { href: "/hizmetler/arabuluculuk", label: "Arabuluculuk" },
   ],
   en: [
@@ -36,7 +36,7 @@ export const SERVICE_LINKS = {
     { href: "/en/services/enforcement-law", label: "Enforcement Law" },
     { href: "/en/services/family-law", label: "Family Law" },
     { href: "/en/services/legal-risk-management-and-compliance", label: "Legal Risk Management and Compliance" },
-    { href: "/en/services/business-development-for-law-firms", label: "Business Development for Law Firms" },
+    { href: "/en/services/law-firm-management-and-institutionalisation", label: "Law Firm Management and Institutionalisation" },
     { href: "/en/services/mediation", label: "Mediation" },
   ],
 };
@@ -45,12 +45,12 @@ export const AXES = {
   tr: [
     { key: "danismanlik", label: "Şirketlere Hukuki Danışmanlık ve Mevzuata Uyum", desc: "Şirketler hukuku, sözleşme yönetimi, hukuki risk ve uyum süreçleri." },
     { key: "dava", label: "Dava ve Uyuşmazlık Çözümü", desc: "Yükseköğretim, iş, borçlar, icra, aile hukuku, bilişim suçları ve arabuluculuk." },
-    { key: "kurumsallasma", label: "İş Geliştirme ve Kurumsallaşma", desc: "Hukuk bürolarına iş geliştirme ve kurumsallaşma desteği." },
+    { key: "kurumsallasma", label: "Hukuk Bürosu Yönetimi ve Kurumsallaşma", desc: "Hukuk bürolarına yönetim, iş geliştirme ve kurumsallaşma desteği." },
   ],
   en: [
     { key: "danismanlik", label: "Corporate Advisory and Regulatory Compliance", desc: "Corporate law, contract management, legal risk and compliance." },
     { key: "dava", label: "Litigation and Dispute Resolution", desc: "Higher education, employment, obligations, enforcement, family law, cybercrime and mediation." },
-    { key: "kurumsallasma", label: "Business Development and Institutionalisation", desc: "Business development and institutional structuring for law firms." },
+    { key: "kurumsallasma", label: "Law Firm Management and Institutionalisation", desc: "Management, business development and institutionalisation support for law firms." },
   ],
 } as const;
 
@@ -59,7 +59,7 @@ export const UI = {
     home: "Anasayfa", allServices: "Tüm hizmetler", services: "Hizmetler", about: "Hakkımda", articles: "Yazılar", calculators: "Hesaplamalar", calculatorsLong: "Hesaplama Araçları",
     faq: "SSS", contact: "İletişim", online: "Online Danışmanlık", privacy: "KVKK", cta: "Randevu Talep Et",
     switchLabel: "English", switchLang: "en", menu: "Menüyü aç/kapat", breadcrumb: "Sayfa yolu",
-    tagline: "Av. Kazım Onur Gerçek LL.M — Şirketlere hukuki danışmanlık ve mevzuata uyum, dava ve uyuşmazlık çözümü, iş geliştirme ve kurumsallaşma.",
+    tagline: "Av. Kazım Onur Gerçek LL.M — Şirketlere hukuki danışmanlık ve mevzuata uyum, dava ve uyuşmazlık çözümü, hukuk bürosu yönetimi ve kurumsallaşma.",
     hours: "Pzt–Cum 09:00–18:00", hoursLong: "Pazartesi – Cuma: 09:00 – 18:00", location: "Caferağa Mah. Moda Cad. No:5, 34710 Kadıköy/İstanbul", rights: "Tüm hakları saklıdır.", bar: "İstanbul 1 No'lu Barosu üyesi",
     whatsappAria: "WhatsApp ile iletişime geç", whatsappText: "Merhaba, gercekhukuk.com.tr internet sitenizden ulaşıyorum. Hukuki danışmanlık almak istiyorum.",
     updated: "Güncelleme", readTime: "Okuma süresi", faqTitle: "Sık Sorulan Sorular", related: "İlgili Hizmetler",
@@ -75,7 +75,7 @@ export const UI = {
     home: "Home", allServices: "All services", services: "Services", about: "About", articles: "Articles", calculators: "Calculators", calculatorsLong: "Legal Calculators",
     faq: "FAQ", contact: "Contact", online: "Online Consultation", privacy: "Privacy Notice", cta: "Request an Appointment",
     switchLabel: "Türkçe", switchLang: "tr", menu: "Toggle menu", breadcrumb: "Breadcrumb",
-    tagline: "Av. Kazım Onur Gerçek LL.M — Corporate advisory and regulatory compliance, litigation and dispute resolution, business development and institutionalisation.",
+    tagline: "Av. Kazım Onur Gerçek LL.M — Corporate advisory and regulatory compliance, litigation and dispute resolution, law firm management and institutionalisation.",
     hours: "Mon–Fri 09:00–18:00", hoursLong: "Monday – Friday: 09:00 – 18:00", location: "Caferağa Mah. Moda Cad. No:5, 34710 Kadıköy/Istanbul", rights: "All rights reserved.", bar: "Member of the Istanbul Bar Association",
     whatsappAria: "Contact via WhatsApp", whatsappText: "Hello, I am contacting you from your website gercekhukuk.com.tr. I would like to ask about legal advice.",
     updated: "Updated", readTime: "Reading time", faqTitle: "Frequently Asked Questions", related: "Related Services",
