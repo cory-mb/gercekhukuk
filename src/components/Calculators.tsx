@@ -1,8 +1,8 @@
 "use client";
 
-import { useState } from "react";
-import { arabuluculukUcreti, faizHesapla, kidemIhbar, kiraArtis, savcilikMakbuzu, sayi as num, type ArabuluculukTuru } from "@/lib/hesaplama/index.ts";
-import { ARABULUCULUK_TURLERI, KIRA_ARTIS_ORANLARI, MAKBUZ } from "@/lib/hesaplama/parametreler.ts";
+import { useEffect, useState } from "react";
+import { arabuluculukUcreti, arabuluculukUcreti2027, faizHesapla, kidemIhbar, kiraArtis, savcilikMakbuzu, sayi as num, type ArabuluculukTuru } from "@/lib/hesaplama/index.ts";
+import { ARABULUCULUK_TURLERI, KIRA_ARTIS_ORANLARI, MAKBUZ, TARIFE_2027 } from "@/lib/hesaplama/parametreler.ts";
 
 type Lang = "tr" | "en";
 
@@ -16,6 +16,8 @@ const T = {
     oranNot: "Oran, yenileme ayından önceki aya ait TÜİK bülteninde açıklanan 12 aylık ortalama TÜFE değişimidir (TBK m.344 üst sınırı).",
     tur: "Uyuşmazlık türü", taraf: "Taraf sayısı", sonuc: "Sonuç", anlasma: "Anlaşma sağlandı", anlasmama: "Anlaşma sağlanamadı", tutar: "Anlaşılan tutar",
     ucretSonuc: "Arabuluculuk ücreti", nispi: "Nispi hesap", asgari: "Asgari ücret", saat: "Saat ücreti", arabulucu: "Arabulucu sayısı", kisiBasi: "Arabulucu başına", seri: "Seri uyuşmazlık (aynı taraflı, bir ayda en az 10 başvuru)",
+    sonaErme: "Arabuluculuğun sona erdiği tarih", t2027: "1 Ocak 2027 ve sonrası (2027 tarifesi)", t2026: "31 Aralık 2026 ve öncesi (2026 tarifesi)", tarifeNot: "Ücret, arabuluculuk faaliyetinin sona erdiği tarihte yürürlükte olan tarifeye göre belirlenir (Tarife m. 7).",
+    ulasilan: "Ulaşılan taraf sayısı", sure2027: "Toplam görüşme süresi", ikiSaat: "2 saate kadar", saatBirim: "saat", ilkIki: "İlk iki saat", sonraki: "Sonraki saatler", ekTaraf: "Ek taraf ücreti", seriSonuc: "Dosya başına en az", dusukNot: "Anlaşılan tutar 12.000 TL'nin altında olduğu için alt sınır 9.000 TL olarak uygulandı (Tarife m. 6/3).",
     anapara: "Ana para", faizOrani: "Faiz oranı (% yıllık)", bas: "Başlangıç tarihi", bit: "Bitiş tarihi", esasGun: "Faize esas gün", gunSayisi: "Gün", faiz: "Faiz tutarı", toplam: "Toplam",
   },
   en: {
@@ -27,6 +29,8 @@ const T = {
     oranNot: "The rate is the 12-month average CPI change in the TÜİK bulletin for the month before renewal (the legal cap under Art. 344 of the Code of Obligations).",
     tur: "Dispute type", taraf: "Number of parties", sonuc: "Outcome", anlasma: "Settlement reached", anlasmama: "No settlement", tutar: "Settlement amount",
     ucretSonuc: "Mediation fee", nispi: "Proportional fee", asgari: "Minimum fee", saat: "Hourly fee", arabulucu: "Number of mediators", kisiBasi: "Per mediator", seri: "Serial disputes (same party, at least 10 filings in a month)",
+    sonaErme: "Date the mediation ended", t2027: "1 January 2027 or later (2027 tariff)", t2026: "31 December 2026 or earlier (2026 tariff)", tarifeNot: "The fee is determined under the tariff in force on the date the mediation ends (Tariff, Art. 7).",
+    ulasilan: "Number of parties reached", sure2027: "Total meeting time", ikiSaat: "Up to 2 hours", saatBirim: "hours", ilkIki: "First two hours", sonraki: "Further hours", ekTaraf: "Additional party fee", seriSonuc: "Minimum per dispute", dusukNot: "As the settlement amount is below TRY 12,000, the lower limit of TRY 9,000 was applied (Tariff, Art. 6/3).",
     anapara: "Principal", faizOrani: "Interest rate (% per year)", bas: "Start date", bit: "End date", esasGun: "Day-count basis", gunSayisi: "Days", faiz: "Interest", toplam: "Total",
   },
 };
@@ -164,6 +168,96 @@ function Kira({ lang }: { lang: Lang }) {
 
 function Arabuluculuk({ lang }: { lang: Lang }) {
   const t = T[lang];
+  const [yil, setYil] = useState<"2027" | "2026">("2027");
+  // 1 Ocak 2027'den önce bakan ziyaretçiye yürürlükteki 2026 tarifesi açılsın (İstanbul saati). Sayfa statik üretildiği için tarih tarayıcıda okunur.
+  useEffect(() => {
+    const istanbul = new Date().toLocaleDateString("en-CA", { timeZone: "Europe/Istanbul" });
+    if (istanbul < TARIFE_2027.yururluk) setYil("2026");
+  }, []);
+
+  return (
+    <div style={box}>
+      <Field label={t.sonaErme}>
+        <select value={yil} onChange={(e) => setYil(e.target.value as "2027" | "2026")} style={inputStyle}>
+          <option value="2027">{t.t2027}</option>
+          <option value="2026">{t.t2026}</option>
+        </select>
+      </Field>
+      <p style={{ margin: "0.5rem 0 1.25rem", fontSize: "0.8125rem", color: "var(--text-muted)" }}>{t.tarifeNot}</p>
+      {yil === "2027" ? <Tarife2027 lang={lang} /> : <Tarife2026 lang={lang} />}
+    </div>
+  );
+}
+
+function Tarife2027({ lang }: { lang: Lang }) {
+  const t = T[lang];
+  const m = money(lang);
+  const [anlasma, setAnlasma] = useState(true);
+  const [tutar, setTutar] = useState("");
+  const [seri, setSeri] = useState(false);
+  const [saat, setSaat] = useState(2);
+  const [taraf, setTaraf] = useState(2);
+  const [arabulucu, setArabulucu] = useState(1);
+  const sabit = anlasma && seri;
+  const n = sabit ? 1 : arabulucu;
+  const r = arabuluculukUcreti2027({ anlasma, tutar: num(tutar || "0"), seri, saat, taraf, arabulucu: n });
+  const rows: [string, string, boolean?][] = sabit
+    ? [[t.seriSonuc, m(r.ucret), true]]
+    : anlasma
+      ? [[t.nispi, m(r.nispi)], [t.asgari, m(r.asgari)], [t.ucretSonuc, m(r.ucret), true]]
+      : [[t.ilkIki, m(TARIFE_2027.ilkIkiSaat)], [t.sonraki, m(r.sonrakiSaatler)], [t.ekTaraf, m(r.ekTaraflar)], [t.ucretSonuc, m(r.ucret), true]];
+  if (n > 1) rows.push([t.kisiBasi, m(r.ucret / n)]);
+
+  return (
+    <>
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <Field label={t.sonuc}>
+          <select value={anlasma ? "1" : "0"} onChange={(e) => setAnlasma(e.target.value === "1")} style={inputStyle}>
+            <option value="1">{t.anlasma}</option>
+            <option value="0">{t.anlasmama}</option>
+          </select>
+        </Field>
+        {!sabit && (
+          <Field label={t.arabulucu}>
+            <select value={arabulucu} onChange={(e) => setArabulucu(Number(e.target.value))} style={inputStyle}>
+              {[1, 2, 3].map((k) => <option key={k} value={k}>{k}</option>)}
+            </select>
+          </Field>
+        )}
+        {anlasma && !seri && (
+          <Field label={t.tutar}><input inputMode="decimal" value={tutar} onChange={(e) => setTutar(e.target.value)} style={inputStyle} placeholder="100000" /></Field>
+        )}
+        {!anlasma && (
+          <>
+            <Field label={t.ulasilan}>
+              <select value={taraf} onChange={(e) => setTaraf(Number(e.target.value))} style={inputStyle}>
+                {[2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].map((k) => <option key={k} value={k}>{k === 12 ? "12+" : k}</option>)}
+              </select>
+            </Field>
+            <Field label={t.sure2027}>
+              <select value={saat} onChange={(e) => setSaat(Number(e.target.value))} style={inputStyle}>
+                {Array.from({ length: 19 }, (_, i) => i + 2).map((k) => <option key={k} value={k}>{k === 2 ? t.ikiSaat : `${k} ${t.saatBirim}`}</option>)}
+              </select>
+            </Field>
+          </>
+        )}
+      </div>
+      {anlasma && (
+        <label style={{ display: "flex", gap: "0.5rem", marginTop: "1rem", fontSize: "0.875rem", color: "var(--text)" }}>
+          <input type="checkbox" checked={seri} onChange={(e) => setSeri(e.target.checked)} />
+          {t.seri}
+        </label>
+      )}
+      <Rows rows={rows} />
+      {anlasma && !seri && r.asgari < TARIFE_2027.anlasmaAsgari && (
+        <p style={{ marginTop: "1rem", fontSize: "0.8125rem", color: "var(--text-muted)" }}>{t.dusukNot}</p>
+      )}
+    </>
+  );
+}
+
+function Tarife2026({ lang }: { lang: Lang }) {
+  const t = T[lang];
   const m = money(lang);
   const [tur, setTur] = useState<ArabuluculukTuru>("is");
   const [taraf, setTaraf] = useState<0 | 1 | 2 | 3>(0);
@@ -176,7 +270,7 @@ function Arabuluculuk({ lang }: { lang: Lang }) {
   const r = arabuluculukUcreti(tur, taraf, anlasma, num(tutar || "0"), seri, n);
 
   return (
-    <div style={box}>
+    <>
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <Field label={t.tur}>
           <select value={tur} onChange={(e) => setTur(e.target.value as ArabuluculukTuru)} style={inputStyle}>
@@ -225,7 +319,7 @@ function Arabuluculuk({ lang }: { lang: Lang }) {
           ...(n > 1 ? [[t.kisiBasi, m(r.ucret / n)] as [string, string]] : []),
         ]}
       />
-    </div>
+    </>
   );
 }
 
@@ -260,12 +354,14 @@ function Faiz({ lang }: { lang: Lang }) {
 
 const MAKBUZ_T = {
   tr: {
+    ornek: "Örnek makbuz (iki taraf, iki saatlik ücret)", ozet2026: "31 Aralık 2026'ya kadar sona eren süreçler: 2026 tarifesine göre tutarlar",
     sutun: ["Taraf sayısı", "Saatlik toplam ücret", "Toplam (2 saat)", "Brüt", "Gelir vergisi (stopaj)", "Net", "KDV (%20)", "Ödenen", "Damga vergisi", "Hesaba yatan"],
     basliklar: { is: "İş hukuku uyuşmazlıklarında", ticari: "Ticari uyuşmazlıklarda", tuketici: "Tüketici uyuşmazlıklarında (anlaşmama halinde)", kira: "Kira, komşu hakkı ve kat mülkiyeti uyuşmazlıklarında", ortaklik: "Ortaklığın giderilmesi uyuşmazlıklarında", diger: "Diğer uyuşmazlıklarda" },
     tuketiciAnlasma: "Tüketici uyuşmazlıklarında (anlaşma halinde tüketici adına ödenecek tutar)",
     not: "Tüketici uyuşmazlığı anlaşmayla sonuçlanırsa, tüketicinin ödemesi gereken iki saatlik ücret Adalet Bakanlığı bütçesinden karşılanır.",
   },
   en: {
+    ornek: "Sample receipt (two parties, two hours' fee)", ozet2026: "Mediations that ended by 31 December 2026: amounts under the 2026 tariff",
     sutun: ["Parties", "Total hourly fee", "Total (2 hours)", "Gross", "Income tax withholding", "Net", "VAT (20%)", "Paid", "Stamp duty", "Credited to account"],
     basliklar: { is: "In employment disputes", ticari: "In commercial disputes", tuketici: "In consumer disputes (no settlement)", kira: "In lease, neighbour law and condominium disputes", ortaklik: "In disputes on partition of co-ownership", diger: "In other disputes" },
     tuketiciAnlasma: "In consumer disputes (on settlement, amount paid on the consumer's behalf)",
@@ -287,28 +383,43 @@ function Makbuz({ lang }: { lang: Lang }) {
     { baslik: t.basliklar.diger, tur: "diger", pay: 1 },
   ];
 
+  const y = savcilikMakbuzu(TARIFE_2027.ilkIkiSaat);
+
   return (
     <div className="prose-content">
-      {tablolar.map(({ baslik, tur, pay }) => (
-        <section key={baslik}>
-          <h2>{baslik}</h2>
-          <table>
-            <thead><tr>{t.sutun.map((s) => <th key={s}>{s}</th>)}</tr></thead>
-            <tbody>
-              {ARABULUCULUK_TURLERI[tur].saat.map((ucret, i) => {
-                const r = savcilikMakbuzu(ucret * MAKBUZ.saat * pay);
-                return (
-                  <tr key={i}>
-                    <td>{["2", "3–5", "6–10", "11+"][i]}</td>
-                    {[ucret, r.toplam, r.brut, r.stopaj, r.net, r.kdv, r.odenen, r.damga, r.yatan].map((v, n) => <td key={n} style={{ whiteSpace: "nowrap" }}>{m(v)}</td>)}
-                  </tr>
-                );
-              })}
-            </tbody>
-          </table>
-          {pay === 0.5 && <p>{t.not}</p>}
-        </section>
-      ))}
+      <div style={box}>
+        <p style={{ marginBottom: 0, fontWeight: 700 }}>{t.ornek}</p>
+        <Rows
+          rows={[
+            [t.sutun[2], m(y.toplam)],
+            ...[y.brut, y.stopaj, y.net, y.kdv, y.odenen, y.damga].map((v, i) => [t.sutun[i + 3], m(v)] as [string, string]),
+            [t.sutun[9], m(y.yatan), true],
+          ]}
+        />
+      </div>
+      <details className="faq-item" style={{ marginTop: "2rem" }}>
+        <summary>{t.ozet2026}</summary>
+        {tablolar.map(({ baslik, tur, pay }) => (
+          <section key={baslik}>
+            <h2>{baslik}</h2>
+            <table>
+              <thead><tr>{t.sutun.map((s) => <th key={s}>{s}</th>)}</tr></thead>
+              <tbody>
+                {ARABULUCULUK_TURLERI[tur].saat.map((ucret, i) => {
+                  const r = savcilikMakbuzu(ucret * MAKBUZ.saat * pay);
+                  return (
+                    <tr key={i}>
+                      <td>{["2", "3–5", "6–10", "11+"][i]}</td>
+                      {[ucret, r.toplam, r.brut, r.stopaj, r.net, r.kdv, r.odenen, r.damga, r.yatan].map((v, n) => <td key={n} style={{ whiteSpace: "nowrap" }}>{m(v)}</td>)}
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+            {pay === 0.5 && <p>{t.not}</p>}
+          </section>
+        ))}
+      </details>
     </div>
   );
 }

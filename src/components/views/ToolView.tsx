@@ -16,9 +16,6 @@ export function toolMetadata(lang: Lang, slug: string): Metadata {
   return buildMetadata({ title: t.seoTitle ?? t.title, description: t.description, path: `${LINKS[lang].calculators}/${slug}`, lang });
 }
 
-// Yalnız bu araçlar tarife/tavan parametresi kullanır; diğerlerinde oranı kullanıcı girer.
-const PARAMETRELI = ["kidem-ve-ihbar-tazminati", "arabuluculuk-ucreti", "arabuluculuk-makbuz-ornekleri"];
-
 export default function ToolView({ lang, slug }: { lang: Lang; slug: string }) {
   const t = getTools(lang).find((x) => x.slug === slug);
   if (!t) notFound();
@@ -41,8 +38,8 @@ export default function ToolView({ lang, slug }: { lang: Lang; slug: string }) {
           <h1 style={{ fontFamily: "'EB Garamond', serif", fontSize: "clamp(1.875rem, 3.5vw, 2.75rem)", fontWeight: 500, color: "var(--text)", marginTop: "1.5rem", lineHeight: 1.15 }}>
             {t.title}
           </h1>
-          {PARAMETRELI.includes(t.tool) && (
-            <p style={{ marginTop: "0.5rem", fontSize: "0.8125rem", color: "var(--text-muted)" }}>{u.params}: {formatDate(GUNCELLEME, lang)}</p>
+          {GUNCELLEME[t.tool] && (
+            <p style={{ marginTop: "0.5rem", fontSize: "0.8125rem", color: "var(--text-muted)" }}>{u.params}: {formatDate(GUNCELLEME[t.tool], lang)}</p>
           )}
         </div>
       </div>

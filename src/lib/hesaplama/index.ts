@@ -5,6 +5,7 @@ import {
   DAMGA_VERGISI,
   KIDEM_TAVANI,
   MAKBUZ,
+  TARIFE_2027,
   UCRET_VERGI_TARIFESI,
 } from "./parametreler.ts";
 
@@ -96,6 +97,32 @@ export function arabuluculukUcreti(tur: ArabuluculukTuru, tarafGrubu: 0 | 1 | 2 
   }
   nispi = yuvarla(nispi);
   return { ucret: Math.max(nispi, t.asgari), saatUcreti, nispi, asgari: t.asgari };
+}
+
+// 2027 tarifesi: uyuşmazlık türüne göre ayrım yok. saat = toplam görüşme süresi, taraf = ulaşılan taraf sayısı.
+export function arabuluculukUcreti2027({ anlasma, tutar = 0, seri = false, saat = 2, taraf = 2, arabulucu = 1 }: { anlasma: boolean; tutar?: number; seri?: boolean; saat?: number; taraf?: number; arabulucu?: number }) {
+  const T = TARIFE_2027;
+  if (!anlasma) {
+    // m.5/3, 5/5 ve birinci kısım; m.3/2: her arabulucuya ayrı ayrı ödenir.
+    const sonrakiSaatler = Math.max(Math.ceil(saat) - 2, 0) * T.sonrakiSaat;
+    const ekTaraflar = Math.min(Math.max(taraf - 2, 0), T.azamiEkTaraf) * T.ekTaraf;
+    return { ucret: (T.ilkIkiSaat + sonrakiSaatler + ekTaraflar) * arabulucu, sonrakiSaatler, ekTaraflar, nispi: 0, asgari: T.ilkIkiSaat };
+  }
+  const bos = { sonrakiSaatler: 0, ekTaraflar: 0 };
+  if (seri) return { ucret: T.seriAsgari, ...bos, nispi: 0, asgari: T.seriAsgari };
+
+  let kalan = Math.max(tutar, 0);
+  let nispi = 0;
+  for (const [genislik, oran] of T.dilimler) {
+    const dilim = Math.min(kalan, genislik);
+    nispi += dilim * oran;
+    kalan -= dilim;
+    if (kalan <= 0) break;
+  }
+  nispi = yuvarla(nispi * (arabulucu > 1 ? T.cokluArabulucu : 1));
+  // m.6/3: anlaşılan tutar 12.000 TL'nin altındaysa alt sınır 9.000 TL'dir. Tutar girilmemişse genel alt sınır gösterilir.
+  const asgari = tutar > 0 && tutar < T.anlasmaAsgari ? T.seriAsgari : T.anlasmaAsgari;
+  return { ucret: Math.max(nispi, asgari), ...bos, nispi, asgari };
 }
 
 // Basit faiz; oranı ve gün esasını (360/365) kullanıcı seçer.

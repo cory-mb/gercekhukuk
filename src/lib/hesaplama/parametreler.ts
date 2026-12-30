@@ -1,6 +1,11 @@
 // Hesaplama araçlarının tek parametre kaynağı. Her değer için yürürlük ve kaynak yazılı.
 // Bakım: kıdem tavanı Ocak/Temmuz, arabuluculuk tarifesi her yıl Aralık sonu.
-export const GUNCELLEME = "2026-12-08";
+// Araç bazında son güncelleme; yalnız burada adı geçen araçların sayfasında tarih gösterilir.
+export const GUNCELLEME: Record<string, string> = {
+  "kidem-ve-ihbar-tazminati": "2026-12-08",
+  "arabuluculuk-ucreti": "2026-12-30",
+  "arabuluculuk-makbuz-ornekleri": "2026-12-30",
+};
 
 // Kaynak: Çalışma ve Sosyal Güvenlik Bakanlığı tavan listesi (1980-2026); tarih = iş sözleşmesinin sona erdiği gün.
 export const KIDEM_TAVANI = [
@@ -22,6 +27,32 @@ export const UCRET_VERGI_TARIFESI: Record<string, [number, number][]> = {
   "2026": [[190000, 0.15], [400000, 0.2], [1500000, 0.27], [5300000, 0.35], [Infinity, 0.4]],
 };
 
+// 2027 Arabuluculuk Asgari Ücret Tarifesi (RG 29.12.2026, Sayı 33475); 1.1.2027'den itibaren SONA EREN süreçlere uygulanır (m.7).
+export const TARIFE_2027 = {
+  yururluk: "2027-01-01",
+  ilkIkiSaat: 6000,
+  sonrakiSaat: 2000,
+  ekTaraf: 300, // ulaşılan her ek taraf (ilk ikisi dışında)
+  azamiEkTaraf: 10,
+  anlasmaAsgari: 12000, // m.6/1: iki saatlik ücretin iki katı
+  seriAsgari: 9000, // m.6/2-3: iki saatlik ücretin %50 fazlası
+  cokluArabulucu: 1.5, // m.3/3: tek arabulucu ücretinin %50 fazlası, eşit bölünür
+  // İkinci Kısım: [dilim genişliği, oran]
+  dilimler: [
+    [800000, 0.07],
+    [800000, 0.065],
+    [1600000, 0.055],
+    [1600000, 0.045],
+    [2400000, 0.035],
+    [3200000, 0.03],
+    [4000000, 0.0275],
+    [4800000, 0.025],
+    [5600000, 0.0175],
+    [Infinity, 0.01],
+  ] as [number, number][],
+};
+
+// 2026 tarifesi, 31.12.2026'ya kadar sona eren süreçler için durur.
 // 2026 Arabuluculuk Asgari Ücret Tarifesi (RG 26.12.2025). Saat ücretleri toplam: [2 taraf, 3-5, 6-10, 11+].
 export const ARABULUCULUK_TURLERI = {
   is: { ad: "İşçi–işveren", saat: [2260, 2460, 2560, 2660], asgari: 9000 },

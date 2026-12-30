@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { arabuluculukUcreti, faizHesapla, kidemIhbar, kiraArtis, savcilikMakbuzu, sayi } from "./index.ts";
+import { arabuluculukUcreti, arabuluculukUcreti2027, faizHesapla, kidemIhbar, kiraArtis, savcilikMakbuzu, sayi } from "./index.ts";
 import { validateContact } from "../contact.ts";
 import { KIRA_ARTIS_ORANLARI } from "./parametreler.ts";
 
@@ -65,6 +65,40 @@ test("arabuluculuk: seri uyuşmazlık sabit ücret", () => {
   assert.equal(arabuluculukUcreti("ticari", 0, true, 5000000, true).ucret, 7500);
   assert.equal(arabuluculukUcreti("is", 0, true, 5000000, true).ucret, 6000);
   assert.equal(arabuluculukUcreti("is", 0, false, 0, true).ucret, 4520);
+});
+
+// Beklenen değerler RG 29.12.2026/33475 tarifesinden elle hesaplandı.
+test("arabuluculuk 2027: anlaşma, dilimli oran", () => {
+  const u = (tutar: number, arabulucu = 1) => arabuluculukUcreti2027({ anlasma: true, tutar, arabulucu }).ucret;
+  assert.equal(u(1000000), 69000); // 800.000×%7 + 200.000×%6,5
+  assert.equal(u(3000000), 185000); // 56.000 + 52.000 + 1.400.000×%5,5
+  assert.equal(u(24800000), 776000); // dokuz dilimin tamamı
+  assert.equal(u(30000000), 828000); // + 5.200.000×%1
+  assert.equal(u(1000000, 2), 103500); // %50 fazlası
+});
+
+test("arabuluculuk 2027: alt sınırlar", () => {
+  const u = (o: object) => arabuluculukUcreti2027({ anlasma: true, ...o }).ucret;
+  assert.equal(u({ tutar: 100000 }), 12000); // nispi 7.000
+  assert.equal(u({ tutar: 12000 }), 12000);
+  assert.equal(u({ tutar: 11999 }), 9000); // m.6/3
+  assert.equal(u({}), 12000);
+  assert.equal(u({ seri: true, tutar: 5000000 }), 9000);
+});
+
+test("arabuluculuk 2027: anlaşmama, saat ve ek taraf", () => {
+  const u = (o: object) => arabuluculukUcreti2027({ anlasma: false, ...o }).ucret;
+  assert.equal(u({}), 6000);
+  assert.equal(u({ saat: 1 }), 6000);
+  assert.equal(u({ saat: 5, taraf: 3 }), 12300); // 6.000 + 3×2.000 + 300
+  assert.equal(u({ taraf: 12 }), 9000);
+  assert.equal(u({ taraf: 15 }), 9000); // en çok 10 ek taraf
+  assert.equal(u({ arabulucu: 2 }), 12000);
+});
+
+test("savcılık makbuzu 2027: iki taraf ve üç taraf", () => {
+  assert.deepEqual(savcilikMakbuzu(6000), { toplam: 6000, brut: 5000, stopaj: 1000, net: 4000, kdv: 1000, odenen: 5000, damga: 47.4, yatan: 4952.6 });
+  assert.equal(savcilikMakbuzu(6300).yatan, 5200.23);
 });
 
 test("faiz: girilen oran ve gün esası", () => {
