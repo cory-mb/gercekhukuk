@@ -41,6 +41,20 @@ test("ihbar gelir vergisi: kümülatif matrahla dilim atlar, tarifesiz yılda nu
   assert.equal(eski.ihbarNet, null);
 });
 
+test("ihbar 2027: yeni dilimler, tavan açıklanana kadar kıdem yok", () => {
+  const r = kidemIhbar("2023-03-01", "2027-02-01", 60000)!;
+  assert.equal(r.tavan, null);
+  assert.equal(r.ihbarBrut, 112000);
+  assert.equal(r.ihbarGelirVergisi, 16800); // 112.000 × %15
+  assert.equal(r.ihbarNet, 94349.92);
+  // 200.000 matrah: 40.000 × %15 + 72.000 × %20
+  assert.equal(kidemIhbar("2023-03-01", "2027-02-01", 60000, 200000)!.ihbarGelirVergisi, 20400);
+  // 560.000: 240.000 × %15 + 260.000 × %20 + 60.000 × %27
+  assert.equal(kidemIhbar("2023-03-01", "2027-02-01", 300000)!.ihbarGelirVergisi, 104200);
+  // 1.850.000 matrah: 50.000 × %27 + 62.000 × %35
+  assert.equal(kidemIhbar("2023-03-01", "2027-02-01", 60000, 1850000)!.ihbarGelirVergisi, 35200);
+});
+
 test("sayı girişi: binlik ayraçlar", () => {
   assert.deepEqual(["50.000", "50.000,50", "50,000.50", "31,13", "31.13", "100000", "1,000,000"].map(sayi), [50000, 50000.5, 50000.5, 31.13, 31.13, 100000, 1000000]);
 });

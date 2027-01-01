@@ -2,7 +2,7 @@
 // Bakım: kıdem tavanı Ocak/Temmuz, arabuluculuk tarifesi her yıl Aralık sonu.
 // Araç bazında son güncelleme; yalnız burada adı geçen araçların sayfasında tarih gösterilir.
 export const GUNCELLEME: Record<string, string> = {
-  "kidem-ve-ihbar-tazminati": "2026-12-08",
+  "kidem-ve-ihbar-tazminati": "2027-01-01",
   "arabuluculuk-ucreti": "2026-12-30",
   "arabuluculuk-makbuz-ornekleri": "2026-12-30",
 };
@@ -22,9 +22,10 @@ export const KIDEM_TAVANI = [
 ];
 
 export const DAMGA_VERGISI = 0.00759;
-// Ücret gelirleri tarifesi, yıla göre: [dilim üst sınırı, oran]. 2026: GVK Genel Tebliği Seri No 332 (RG 31.12.2025).
+// Ücret gelirleri tarifesi, yıla göre: [dilim üst sınırı, oran]. 2026: GVK Genel Tebliği Seri No 332 (RG 31.12.2025). 2027: Seri No 337 m.3/3 (RG 31.12.2026, Sayı 33477, 5. Mükerrer).
 export const UCRET_VERGI_TARIFESI: Record<string, [number, number][]> = {
   "2026": [[190000, 0.15], [400000, 0.2], [1500000, 0.27], [5300000, 0.35], [Infinity, 0.4]],
+  "2027": [[240000, 0.15], [500000, 0.2], [1900000, 0.27], [6700000, 0.35], [Infinity, 0.4]],
 };
 
 // 2027 Arabuluculuk Asgari Ücret Tarifesi (RG 29.12.2026, Sayı 33475); 1.1.2027'den itibaren SONA EREN süreçlere uygulanır (m.7).

@@ -8,9 +8,9 @@ type Lang = "tr" | "en";
 
 const T = {
   tr: {
-    giris: "İşe giriş tarihi", hesapla: "Hesapla", cikis: "İşten çıkış tarihi", ucret: "Aylık brüt ücret", toplamNet: "Toplam net", vergiYok: "Gelir vergisi yalnız 2026 yılı çıkışları için hesaplanır; bu tarihte ihbar net tutarı gösterilmez.",
+    giris: "İşe giriş tarihi", hesapla: "Hesapla", cikis: "İşten çıkış tarihi", ucret: "Aylık brüt ücret", toplamNet: "Toplam net", vergiYok: "Gelir vergisi yalnız 2026 ve 2027 yılı çıkışları için hesaplanır; bu tarihte ihbar net tutarı gösterilmez.",
     kidem: "Kıdem tazminatı", ihbar: "İhbar tazminatı", brut: "Brüt", damga: "Damga vergisi", gelir: "Gelir vergisi", net: "Net",
-    sure: "Çalışma süresi", gun: "gün", hafta: "hafta", tavanNot: "Ücret kıdem tavanını aştığı için tavan esas alındı:", tavanYok: "Bu çıkış tarihi için tavan tanımlı değil; kıdem tazminatı hesaplanmadı.",
+    sure: "Çalışma süresi", gun: "gün", hafta: "hafta", tavanNot: "Ücret kıdem tavanını aştığı için tavan esas alındı:", tavanYok: "Bu çıkış tarihi için kıdem tavanı henüz tanımlı değil; kıdem tazminatı ve toplam net hesaplanmadı.",
     kidemYok: "Bir yıldan az çalışmada kıdem tazminatı hakkı doğmaz.",
     kira: "Mevcut aylık kira", oran: "Artış oranı (TÜFE 12 aylık ortalama)", artis: "Artış tutarı", yeni: "Yeni kira", yil: "Kira yenileme yılı", ay: "Kira yenileme ayı",
     oranNot: "Oran, yenileme ayından önceki aya ait TÜİK bülteninde açıklanan 12 aylık ortalama TÜFE değişimidir (TBK m.344 üst sınırı).",
@@ -21,9 +21,9 @@ const T = {
     anapara: "Ana para", faizOrani: "Faiz oranı (% yıllık)", bas: "Başlangıç tarihi", bit: "Bitiş tarihi", esasGun: "Faize esas gün", gunSayisi: "Gün", faiz: "Faiz tutarı", toplam: "Toplam",
   },
   en: {
-    giris: "Start date", hesapla: "Calculate", cikis: "Termination date", ucret: "Monthly gross pay", toplamNet: "Total net", vergiYok: "Income tax is calculated only for terminations in 2026; no net notice pay is shown for this date.",
+    giris: "Start date", hesapla: "Calculate", cikis: "Termination date", ucret: "Monthly gross pay", toplamNet: "Total net", vergiYok: "Income tax is calculated only for terminations in 2026 and 2027; no net notice pay is shown for this date.",
     kidem: "Severance pay", ihbar: "Notice pay", brut: "Gross", damga: "Stamp duty", gelir: "Income tax", net: "Net",
-    sure: "Length of service", gun: "days", hafta: "weeks", tavanNot: "Pay exceeds the severance ceiling, so the ceiling was used:", tavanYok: "No ceiling is defined for this termination date; severance pay was not calculated.",
+    sure: "Length of service", gun: "days", hafta: "weeks", tavanNot: "Pay exceeds the severance ceiling, so the ceiling was used:", tavanYok: "No severance ceiling is defined yet for this termination date; severance pay and the total net were not calculated.",
     kidemYok: "Severance pay requires at least one year of service.",
     kira: "Current monthly rent", oran: "Increase rate (12-month average CPI)", artis: "Increase", yeni: "New rent", yil: "Renewal year", ay: "Renewal month",
     oranNot: "The rate is the 12-month average CPI change in the TÜİK bulletin for the month before renewal (the legal cap under Art. 344 of the Code of Obligations).",
@@ -82,6 +82,8 @@ function Kidem({ lang }: { lang: Lang }) {
     set(e.target.value);
     setR(null);
   };
+  // Tavanı henüz açıklanmamış dönemde kıdem 0 TL gibi görünmesin.
+  const tavanYok = r !== null && r.kidemHakki && r.tavan === null;
 
   return (
     <form
@@ -102,19 +104,19 @@ function Kidem({ lang }: { lang: Lang }) {
           <Rows
             rows={[
               [t.sure, `${r.gun} ${t.gun}`],
-              [`${t.kidem} — ${t.brut}`, m(r.kidemBrut)],
-              [`${t.kidem} — ${t.damga}`, m(r.kidemDamga)],
-              [`${t.kidem} — ${t.net}`, m(r.kidemNet), true],
+              [`${t.kidem} — ${t.brut}`, tavanYok ? "—" : m(r.kidemBrut)],
+              [`${t.kidem} — ${t.damga}`, tavanYok ? "—" : m(r.kidemDamga)],
+              [`${t.kidem} — ${t.net}`, tavanYok ? "—" : m(r.kidemNet), true],
               [`${t.ihbar} (${r.hafta} ${t.hafta}) — ${t.brut}`, m(r.ihbarBrut)],
               [`${t.ihbar} — ${t.gelir}`, r.ihbarGelirVergisi === null ? "—" : m(r.ihbarGelirVergisi)],
               [`${t.ihbar} — ${t.damga}`, m(r.ihbarDamga)],
               [`${t.ihbar} — ${t.net}`, r.ihbarNet === null ? "—" : m(r.ihbarNet), true],
-              ...(r.ihbarNet === null ? [] : [[t.toplamNet, m(r.kidemNet + r.ihbarNet), true] as [string, string, boolean]]),
+              ...(r.ihbarNet === null || tavanYok ? [] : [[t.toplamNet, m(r.kidemNet + r.ihbarNet), true] as [string, string, boolean]]),
             ]}
           />
           <div style={{ marginTop: "1rem", fontSize: "0.8125rem", color: "var(--text-muted)" }}>
             {!r.kidemHakki && <p>{t.kidemYok}</p>}
-            {r.kidemHakki && r.tavan === null && <p>{t.tavanYok}</p>}
+            {tavanYok && <p>{t.tavanYok}</p>}
             {r.ihbarGelirVergisi === null && <p>{t.vergiYok}</p>}
             {r.tavanUygulandi && r.tavan !== null && <p>{t.tavanNot} {m(r.tavan)}</p>}
           </div>
